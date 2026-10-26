@@ -1,0 +1,198 @@
+.velo-prev-bg {
+  background: linear-gradient(to right,#e9f0fb 60%,#fafdff 100%);
+  min-height: 100vh;
+  padding: 38px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin-top:60px;
+}
+
+.velo-prev-container {
+  background: #fff;
+  margin: 0 auto;
+  max-width: 1250px;
+  box-shadow: 0 3px 21px rgb(60 70 110 / 9%);
+  border-radius: 16px;
+  padding: 44px 44px 32px 44px;
+}
+
+h2 {
+  color: #003366;
+  font-weight: 800;
+  font-size: 2.14rem;
+  margin-bottom: 22px;
+}
+
+.velo-prev-filters {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.velo-filter-input {
+  border: 1.7px solid #b6c8dc;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 1.07rem;
+  background: #fafdff;
+  transition: border 0.13s;
+}
+.velo-filter-input:focus { border-color: #1177ca; }
+
+.velo-btn-grey, .velo-btn-red, .velo-btn-blue {
+  padding: 10px 22px;
+  border-radius: 7px;
+  font-size: 1.07rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: background 0.16s;
+}
+
+.velo-btn-grey { background: #e9f0fb; color: #457; }
+.velo-btn-grey:hover { background: #b7d4ee; }
+.velo-btn-red { background: #fc5951; color: #fff; }
+.velo-btn-red:hover { background: #eb4a38; }
+.velo-btn-blue { background: #1177ca; color: #fff; }
+.velo-btn-blue:hover { background: #0a4066; }
+
+.velo-table-wrapper {
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.velo-prev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.07rem;
+  background: #fafdff;
+  border-radius: 14px;
+  box-shadow: 0 0 16px #1177ca11;
+  overflow: hidden;
+}
+
+.velo-prev-table th {
+  background: #1177ca;
+  color: #fff;
+  padding: 12px 10px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.velo-prev-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #e0e8f2;
+}
+
+.velo-prev-table tbody tr:hover { background: #e9f0fb; }
+.velo-empty-table {
+  color: #b98893;
+  margin: 14px;
+}
+
+.velo-prev-paginate {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 13px;
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+.velo-fieldfull {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1 1 47%;
+}
+.profile-wrapper {
+  position: relative;
+  margin-left: 16px;
+}
+.profile-circle {
+  width: 44px; height: 44px;
+  background: #1177ca;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 2px 13px #1767c41a;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-circle:hover { background: #033b66; }
+.profile-dropdown {
+  position: absolute;
+  right: 0; top: 54px;
+  background: white;
+  box-shadow: 0 4px 22px #00336630;
+  border-radius: 11px;
+  min-width: 155px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.profile-dropdown button {
+  background: none;
+  border: none;
+  color: #1177ca;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s, color .13s;
+}
+.profile-dropdown button:hover {
+  background: #e5f0fd;
+  color: #022b56;
+}
+.velo-header.light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9vw 0 9vw;
+  background: transparent;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}

@@ -1,0 +1,109 @@
+<header class="velo-header light fixed-header">
+  <span class="logo">VELO</span>
+  <nav class="header-nav">
+    <button (click)="navigateTo('home')" class="header-nav-btn">Home</button>
+    <button (click)="navigateTo('booking-service')" class="header-nav-btn">Booking Service</button>
+    <button (click)="navigateTo('tracking')" class="header-nav-btn">Tracking</button>
+    <button (click)="navigateTo('previous-bookings')" class="header-nav-btn">Previous Bookings</button>
+  </nav>
+  <!-- Profile Circle with Dropdown -->
+  <div class="profile-wrapper">
+    <div class="profile-circle" (click)="toggleProfileMenu()">
+      <span>{{ customerInitial || 'A' }}</span>
+    </div>
+    <div *ngIf="showProfileMenu" class="profile-dropdown">
+      <button (click)="navigateTo('my-profile')">My Profile</button>
+      <button (click)="navigateTo('dashboard')">Dashboard</button>
+      <!-- <button (click)="navigateTo('account-details')">Account Details</button> -->
+      <button (click)="navigateTo('logout')">Logout</button>
+    </div>
+  </div>
+</header><button (click)="downloadPdf()" style="float:right; margin-bottom:16px;" class="download-btn">
+  Download Invoice 
+</button>
+
+<div id="invoice-content">
+  <!-- All your invoice HTML from previous answer goes here -->
+
+
+<div class="invoice-container" *ngIf="invoice">
+  <div class="invoice-header">
+    <div class="invoice-title">VELO - INVOICE</div>
+    <div class="invoice-number">#{{ invoice.invoiceNumber }}</div>
+  </div>
+
+  <div class="invoice-section">
+    <span class="invoice-label">Payment ID:</span>
+    <span class="invoice-value">{{ invoice.paymentId }}</span><br>
+    <span class="invoice-label">Transaction ID:</span>
+    <span class="invoice-value">{{ invoice.transactionId }}</span><br>
+    <span class="invoice-label">Booking ID:</span>
+    <span class="invoice-value">{{ invoice.bookingId }}</span><br>
+    <span class="invoice-label">Date:</span>
+    <span class="invoice-value">{{ invoice.transactionDate | date:'medium' }}</span><br>
+    <span class="invoice-label">Type:</span>
+    <span class="invoice-value">{{ invoice.transactionType }}</span><br>
+    <span class="invoice-label">Status:</span>
+    <span class="invoice-value">{{ invoice.transactionStatus }}</span><br>
+    <span class="invoice-label">Amount:</span>
+    <span class="invoice-value">₹{{ invoice.transactionAmount }}</span>
+  </div>
+
+  <div class="invoice-section">
+    <strong>Receiver Details</strong>
+    <div>
+      <span class="invoice-label">Name:</span>
+      <span class="invoice-value">{{ invoice.receiverName }}</span><br>
+      <span class="invoice-label">Address:</span>
+      <span class="invoice-value">{{ invoice.receiverAddress }}</span><br>
+      <span class="invoice-label">PIN:</span>
+      <span class="invoice-value">{{ invoice.receiverPin }}</span><br>
+      <span class="invoice-label">Mobile:</span>
+      <span class="invoice-value">{{ invoice.receiverMobile }}</span>
+    </div>
+  </div>
+
+  <div class="invoice-section">
+    <strong>Parcel Details</strong>
+    <table class="invoice-table">
+      <tr>
+        <th>Weight</th>
+        <th>Contents</th>
+        <th>Delivery Type</th>
+        <th>Packing Pref.</th>
+      </tr>
+      <tr>
+        <td>{{ invoice.parcelWeight }} g</td>
+        <td>{{ invoice.parcelContentsDescription }}</td>
+        <td>{{ invoice.parcelDeliveryType }}</td>
+        <td>{{ invoice.parcelPackingPreference }}</td>
+      </tr>
+      <tr>
+        <th>Pickup</th>
+        <th>Dropoff</th>
+        <th>Service Cost</th>
+        <th>Payment Time</th>
+      </tr>
+      <tr>
+        <td>{{ invoice.parcelPickupTime | date:'medium' }}</td>
+        <td>{{ invoice.parcelDropoffTime | date:'medium' }}</td>
+        <td>₹{{ invoice.parcelServiceCost }}</td>
+        <td>{{ invoice.parcelPaymentTime | date:'medium' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="invoice-footer">
+    Thank you for using our parcel service!
+  </div>
+</div>
+
+<div *ngIf="!invoice && !loading && !error" class="invoice-container">
+  <div class="invoice-header">
+    <div class="invoice-title">INVOICE</div>
+  </div>
+  <div>Invoice data unavailable.</div>
+</div>
+<div *ngIf="loading" class="invoice-container">Loading invoice...</div>
+<div *ngIf="error" class="invoice-container error">{{ error }}</div>
+</div>

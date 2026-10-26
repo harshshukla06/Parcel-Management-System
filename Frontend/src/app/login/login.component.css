@@ -1,0 +1,182 @@
+/* Header */
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 9vw 0 9vw;
+  background: white;
+  color: black;
+  font-weight: 700;
+  font-size: 1.6rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.register-btn {
+  margin-left: 20px;
+  background: #f26846;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.velo-login-bg {
+  background: linear-gradient(to right,#e9f0fb 62%,#fafdff 100%);
+  min-height: 100vh;
+  padding: 40px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.velo-login-grid {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+  align-items: stretch;
+  height: 600px;
+  gap: 48px;
+}
+
+.velo-login-form-section {
+  margin-top: 7em;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 24px rgba(50,90,170,0.10);
+  padding: 48px 52px 40px 52px;
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.velo-logo {
+  font-size: 2.3rem;
+  color: #1177ca;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.velo-login-form-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #003366;
+}
+
+.velo-intro {
+  font-size: 1.07rem;
+  margin-bottom: 21px;
+  color: #547;
+}
+
+.velo-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 17px;
+}
+.velo-field label {
+  font-weight: 500;
+  color: #2d4570;
+  margin-bottom: 4px;
+}
+
+.velo-input {
+  background: #fafdff;
+  border: 1.6px solid #b6c8dc;
+  border-radius: 9px;
+  padding: 13px 15px;
+  font-size: 1.09rem;
+  outline: none;
+  transition: border 0.13s, background 0.13s;
+}
+
+.velo-input:focus {
+  border-color: #1177ca;
+  background: #fefeff;
+}
+
+.velo-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 9px;
+}
+
+.velo-btn-grey, .velo-btn-red, .velo-btn-blue {
+  padding: 11px 30px;
+  border-radius: 8px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.velo-btn-grey {
+  background: #fcfcfc;
+  color: #457;
+}
+.velo-btn-grey:hover { background: #d3e2f7; }
+
+.velo-btn-red {
+  background: linear-gradient(to right,#ff786d,#fc5951);
+  color: #fff;
+}
+.velo-btn-red:hover { background: linear-gradient(to right,#eb4a38,#de2343); }
+
+.velo-btn-blue {
+  background: #1177ca;
+  color: #fff;
+}
+.velo-btn-blue:hover { background: #094e82; }
+
+.velo-error, .velo-success {
+  margin-top: 13px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-size: 1.04rem;
+  color: red;
+}
+.velo-error { background: #fff0ef; color: #9a2002; }
+.velo-success { background: #eef9ee; color: #0537b7; }
+
+.velo-login-img-section {
+  flex: 1 0 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.velo-login-img-section .velo-img {
+  width: 97%;
+  max-width: 490px;
+  min-width: 200px;
+  border-radius: 18px;
+  box-shadow: 0 6px 40px rgba(50,110,150,0.11);
+}
+.velo-message-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.velo-message-box {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 400px;
+  text-align: center;
+}

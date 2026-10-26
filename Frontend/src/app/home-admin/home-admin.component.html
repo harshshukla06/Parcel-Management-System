@@ -1,0 +1,79 @@
+<div class="velo-admin-bg">
+  <nav class="velo-navbar">
+    <div class="velo-navbar-left">
+      <span class="velo-navbar-logo">VELO Admin</span>
+    </div>
+    <div class="velo-navbar-center">
+      <button (click)="navigateTo('home-admin')" class="velo-navbar-btn">Home</button>
+      <button (click)="navigateTo('tracking')" class="velo-navbar-btn">Tracking</button>
+      <button (click)="navigateTo('book-service')" class="velo-navbar-btn">Book Service</button>
+      <button (click)="navigateTo('delivery-status-admin')" class="velo-navbar-btn">Delivery Status</button>
+      <button (click)="navigateTo('pickup-scheduling-admin')" class="velo-navbar-btn">Pickup Scheduling</button>
+      <button (click)="navigateTo('all-bookings-admin')" class="velo-navbar-btn">View All Bookings</button>
+      <button (click)="navigateTo('view-all-feedback')" class="velo-navbar-btn">Feedback</button>
+    </div>
+    <div class="velo-navbar-right">
+      <button (click)="navigateTo('logout')" class="velo-navbar-btn logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="velo-admin-main">
+    <section class="velo-admin-welcome-card">
+      <h1>{{ welcomeMessage }}</h1>
+      <p class="welcome-subtitle">Dashboard Overview</p>
+    </section>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <p>Loading dashboard...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="error-container">
+      <p>{{ error }}</p>
+    </div>
+
+    <!-- Dashboard Stats Grid -->
+    <div class="dashboard-grid" *ngIf="!loading">
+      <!-- Total Users Card -->
+      <div class="stat-card users-card">
+        <div class="stat-header">
+          <span class="stat-icon">👥</span>
+          <span class="stat-label">Total Users</span>
+        </div>
+        <div class="stat-value">{{ totalUsers }}</div>
+        <p class="stat-subtext">Active users in system</p>
+      </div>
+
+      <!-- Total Orders Card -->
+      <div class="stat-card orders-card">
+        <div class="stat-header">
+          <span class="stat-icon">📦</span>
+          <span class="stat-label">Total Orders</span>
+        </div>
+        <div class="stat-value">{{ totalOrders }}</div>
+        <p class="stat-subtext">All bookings processed</p>
+      </div>
+
+      <!-- Total Revenue Card -->
+      <div class="stat-card revenue-card">
+        <div class="stat-header">
+          <span class="stat-icon">💰</span>
+          <span class="stat-label">Total Revenue</span>
+        </div>
+        <div class="stat-value">₹{{ totalRevenue | number:'1.2-2' }}</div>
+        <p class="stat-subtext">Generated from all orders</p>
+      </div>
+
+      <!-- Cancelled Orders Card -->
+      <div class="stat-card cancelled-card">
+        <div class="stat-header">
+          <span class="stat-icon">❌</span>
+          <span class="stat-label">Cancelled Orders</span>
+        </div>
+        <div class="stat-value">{{ cancelledOrders }}</div>
+        <p class="stat-subtext">Orders with cancelled status</p>
+      </div>
+    </div>
+  </main>
+</div>

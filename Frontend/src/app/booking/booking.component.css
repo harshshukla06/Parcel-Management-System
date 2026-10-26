@@ -1,0 +1,419 @@
+.velo-book-bg {
+  background: linear-gradient(to right,#e9f0fb 60%,#fafdff 100%);
+  min-height: 100vh;
+  padding: 30px 0 30px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin-top:60px;
+}
+.velo-header.light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9vw 0 9vw;
+  background: transparent;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+
+.velo-book-grid {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 80vh;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.velo-book-form-section {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 24px rgba(50,90,170,0.11);
+  padding: 44px 42px 32px 42px;
+  flex: 1 1 65%;
+  display: flex;
+  flex-direction: column;
+}
+.notice{
+  color: red;
+}
+.velo-book-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.velo-logo {
+  font-size: 2.2rem;
+  color: #1177ca;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom:10px;
+}
+
+.velo-intro {
+  font-size: 1.07rem;
+  margin-bottom:18px;
+  color:#567;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #003366;
+}
+.address-row {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 17px;
+}
+
+.address-field {
+  flex: 1; /* equal width columns */
+  display: flex;
+  flex-direction: column;
+}
+.address-row2 {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 10px;
+}
+.velo-user-details-card {
+  background: #f1f7fd;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-bottom: 30px;
+  font-size: 1rem;
+  color: #235;
+  box-shadow: 0 0 9px rgba(120,180,240,0.07);
+}
+
+.velo-section-title {
+  margin: 18px 0 7px 0;
+  color: #1177ca;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+.velo-fieldfull {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1 1 47%;
+}
+.profile-wrapper {
+  position: relative;
+  margin-left: 16px;
+}
+.profile-circle {
+  width: 44px; height: 44px;
+  background: #1177ca;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 2px 13px #1767c41a;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-circle:hover { background: #033b66; }
+.profile-dropdown {
+  position: absolute;
+  right: 0; top: 54px;
+  background: white;
+  box-shadow: 0 4px 22px #00336630;
+  border-radius: 11px;
+  min-width: 155px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.profile-dropdown button {
+  background: none;
+  border: none;
+  color: #1177ca;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s, color .13s;
+}
+.profile-dropdown button:hover {
+  background: #e5f0fd;
+  color: #022b56;
+}
+.velo-form-row_two {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.velo-input, .velo-book-form-section textarea, .velo-book-form-section select {
+  background: #fafdff;
+  border-radius: 7px;
+  border: 1px solid #b0c4d4;
+  padding: 8px 12px;
+  font-size: 1.02rem;
+  margin-top: 3px;
+  margin-bottom: 2px;
+}
+
+.velo-cost-info {
+  background: #e9f0fb;
+  color: #083f6d;
+  margin: 18px 0 16px 0;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-size: 1.13rem;
+}
+
+.velo-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top:13px;
+}
+
+.velo-buttons button {
+  background: #1177ca;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 32px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.velo-buttons button[type="button"] {
+  background: #e0e4e7;
+  color: #357;
+}
+
+.velo-buttons button:disabled {
+  background: #99b7dc;
+  cursor: not-allowed;
+}
+
+.velo-success {
+  color: #2ca97e;
+  margin-top: 10px;
+  background: #effaf5;
+  padding: 9px 16px;
+  border-radius: 6px;
+}
+
+.velo-error {
+  color: #d9534f;
+  margin-top: 5px;
+  background: #fff3f3;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+
+.velo-book-img-section {
+  flex: 1 0 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.velo-book-img-section img {
+  width: 95%;
+  max-width: 480px;
+  min-width: 220px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(74,145,179,0.09);
+}
+.velo-input,
+.velo-book-form-section textarea,
+.velo-book-form-section select {
+  background: #f6f9fb;
+  border: 1.5px solid #b6c8dc;
+  border-radius: 8px;
+  padding: 13px 15px;
+  font-size: 1.08rem;
+  margin: 4px 0 12px 0;
+  transition: border 0.18s, background 0.18s;
+  outline: none;
+  box-shadow: 0 0 0 0 #1177ca; 
+}
+
+.velo-input:focus,
+.velo-book-form-section textarea:focus,
+.velo-book-form-section select:focus {
+  border-color: #1177ca;
+  background: #e9f2fb;
+  box-shadow: 0 0 0 2px #1177ca33;
+}
+
+.velo-book-form-section label {
+  font-weight: 500;
+  color: #3b528a;
+  margin-bottom: 3px;
+}
+
+.velo-book-form-section select {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='gray' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7.293 7.293a1 1 0 011.414 0L10 8.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 21px;
+}
+
+.velo-book-form-section textarea {
+  resize: vertical;
+}
+
+.velo-fieldfull input[type="number"]::-webkit-inner-spin-button,
+.velo-fieldfull input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Button improvements */
+.velo-buttons button {
+  background: linear-gradient(to right, #1177ca, #5493e8);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 32px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 1px 12px rgba(60,120,255,0.07);
+  transition: background 0.18s;
+}
+
+.velo-buttons button[type="button"] {
+  background: #f0f3f9;
+  color: #446;
+}
+.velo-fieldfull input[type="datetime-local"] {
+  padding: 0.65rem 1rem;
+  font-size: 1.15rem;
+  background: #e1e9ea;
+  border: none;
+}
+.velo-fieldfull-input{
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.2rem;
+  border: 2px solid #8d288f;
+  border-radius: 16px;
+  background: #fdf0fa;
+  color: #3a1742;
+  box-shadow: 0 2px 10px #b47ebd23;
+  transition: border-color .2s, box-shadow .2s;
+  margin-bottom: 12px;
+  font-weight: 500;
+  letter-spacing: .5px;
+}
+
+/* Modal for booking confirmation */
+.velo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+.velo-modal {
+  background: #fff;
+  padding: 22px 28px;
+  border-radius: 12px;
+  box-shadow: 0 6px 40px rgba(30,60,120,0.25);
+  max-width: 420px;
+  width: 94%;
+  text-align: center;
+}
+.velo-modal h3 {
+  margin: 0 0 8px 0;
+  color: #003366;
+}
+.velo-modal p { margin: 8px 0; }
+.velo-modal-actions { display:flex; gap:12px; justify-content:center; margin-top:14px }
+.velo-modal .velo-btn-blue { padding: 8px 18px; border-radius:8px }
+.velo-modal .velo-btn-grey { background:#eef2f6; color:#113; padding: 8px 18px; border-radius:8px }
+
+/* Floating price box at bottom-right */
+.velo-price-floater {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  background: linear-gradient(135deg, #1177ca, #42a1f5);
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(13,60,120,0.25);
+  padding: 12px 16px;
+  min-width: 220px;
+  cursor: default;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.velo-price-floater:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(13,60,120,0.32); }
+.floater-inner { display:flex; flex-direction:column; gap:6px; }
+.floater-top { display:flex; justify-content:space-between; align-items:baseline; }
+.floater-label { font-size:0.95rem; opacity:0.95; font-weight:600; }
+.floater-price { font-size:1.35rem; font-weight:800; letter-spacing:0.6px; }
+.floater-sub { font-size:0.78rem; opacity:0.95; }
+
+/* Small-screen tweaks */
+@media (max-width: 760px) {
+  .velo-price-floater { right: 12px; bottom: 12px; min-width: 180px; padding: 10px 12px; }
+  .floater-price { font-size: 1.05rem; }
+}
+
+.error-msg{
+  color: red;
+}
+.required{
+  color: red;
+}

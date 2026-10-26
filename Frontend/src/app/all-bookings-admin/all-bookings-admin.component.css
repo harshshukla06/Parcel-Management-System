@@ -1,0 +1,202 @@
+.view-bookings-container {
+  background: #f4f8fa;
+  min-height: 100vh;
+  padding: 32px 0;
+   margin-top: 160px;
+   margin-left: 60px;
+   margin-right: 60px;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #154090;
+  font-weight: 700;
+}
+
+.filters {
+   margin-top: 100px;
+  display: flex;
+  gap: 22px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.filters input, .filters select {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #a8b5c6;
+  font-size: 1rem;
+  width: 160px;
+  background: #fff;
+}
+.filters input[type='date'] {
+  width: 150px;
+}
+
+table {
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+  border-collapse: collapse;
+  box-shadow: 0 2px 18px #0055aa12;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+}
+th {
+  background: #eef2fa;
+  color: #225;
+  font-weight: 600;
+  border-bottom: 2px solid #dde;
+  font-size: 1.07rem;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+tr:hover td {
+  background: #edf4fd;
+}
+
+.pagination {
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pagination button {
+  background: #1b68dd;
+  color: white;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .18s;
+}
+.pagination button:disabled {
+  background: #d0d9e8;
+  color: #7a8391;
+  cursor: not-allowed;
+}
+
+.export-row {
+  margin-top: 8px;
+}
+.export-row button {
+  background: #2fa75c;
+  border: none;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-right: 16px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background .17s;
+}
+.export-row button:last-child {
+  background: #df4141;
+}
+.export-row button:hover {
+  opacity: 0.93;
+}
+
+@media (max-width: 700px) {
+  .filters { gap: 8px; }
+  .filters input, .filters select { width: 115px; font-size: 0.97rem;}
+  th, td { padding: 8px 6px; font-size: 0.99rem; }
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+.velo-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(50,90,170,0.06);
+  padding: 24px 5vw 14px 5vw;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.velo-navbar-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1177ca;
+  letter-spacing: 2px;
+}
+
+.velo-navbar-center {
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+
+.velo-navbar-btn {
+  background: none;
+  border: none;
+  font-size: 1.11rem;
+  font-weight: 600;
+  color: #365678;
+  cursor: pointer;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.velo-navbar-btn:hover {
+  background: #e9f0fb;
+  color: #1177ca;
+}
+
+.logout-btn {
+  background: #e95244;
+  color: #fff;
+  font-weight: bold;
+  padding: 9px 18px;
+}
+
+.logout-btn:hover {
+  background: #db3523;
+}

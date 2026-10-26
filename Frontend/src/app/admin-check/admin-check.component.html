@@ -1,0 +1,48 @@
+<div class="velo-bg">
+  <div class="velo-grid">
+    <div class="velo-form-container">
+      <h2>Confirm Your Credentials</h2>
+      <form (ngSubmit)="onSubmit()" #form="ngForm" autocomplete="off">
+        <div class="velo-field">
+          <label for="adminId">Admin ID</label>
+          <input
+            id="adminId"
+            name="adminId"
+            class="velo-input"
+            type="text"
+            required
+            [(ngModel)]="adminId"
+            placeholder="Enter Admin ID"
+          />
+        </div>
+        <div class="velo-field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            class="velo-input"
+            type="password"
+            required
+            [(ngModel)]="password"
+            placeholder="Enter Password"
+          />
+        </div>
+        <div class="velo-buttons">
+          <button type="submit" class="velo-btn-red" [disabled]="isVerifying">Confirm</button>
+        </div>
+      </form>
+
+      <div *ngIf="isVerifying" class="velo-info">
+        Checking if you are the real admin...
+      </div>
+
+      <div *ngIf="error" class="velo-error">
+        {{ error }}
+      </div>
+
+      <div *ngIf="success" class="velo-success">
+        ✅ Credentials verified! Redirecting...
+      </div>
+    </div>
+  </div>
+</div>

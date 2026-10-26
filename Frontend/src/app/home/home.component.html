@@ -1,0 +1,154 @@
+<div class="velo-main-bg">
+  <!-- Fixed Header -->
+  <app-navbar mode="customer" (onNavigate)="navigateTo($event)"></app-navbar>
+  
+  <main class="velo-land-section">
+    <!-- HERO / WELCOME FLEX -->
+    <section class="velo-hero-flex">
+      <div class="welcome-section">
+        <h2>Welcome{{ customerName ? ', ' + customerName : '' }}!</h2>
+        <p>Velo is more than just a parcel service—it's your trusted friend in every delivery journey. 
+          We treat each package like our own, ensuring it reaches safely, quickly, and with complete care. 
+          With Velo by your side, you can rely on prompt updates, secure handling, and genuine support every step of the way.
+           </p>
+        <!-- <button class="dashboard-btn" (click)="navigateTo('dashboard')">Go to Dashboard</button> -->
+      </div>
+      <div class="hero-art-block">
+        <img src="https://velexp.com/static/frontend/imgs/blogs/differences-between-parcel-services-%26-courier-services-main-banner.jpg" class="hero-artwork" alt="Velo delivery" />
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section">
+      <h3>Why Choose Our Service?</h3>
+      <div class="why-grid">
+        <div class="why-block">
+          <i class="why-icon fa fa-bolt"></i>
+          <h4>Quick & Reliable</h4>
+          <p>Fast booking, instant tracking, and always on-time deliveries.</p>
+        </div>
+        <div class="why-block">
+          <i class="why-icon fa fa-handshake"></i>
+          <h4>Customer Support</h4>
+          <p>Round-the-clock support with human touch and immediate help.</p>
+        </div>
+        <div class="why-block">
+          <i class="why-icon fa fa-rupee-sign"></i>
+          <h4>Transparent Pricing</h4>
+          <p>No hidden charges, clear pricing breakdown for every booking.</p>
+        </div>
+        <div class="why-block">
+          <i class="why-icon fa fa-lock"></i>
+          <h4>Secure Handling</h4>
+          <p>Your parcels are handled safely and securely from start to finish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section class="services-section">
+      <h3>Our Services</h3>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="service-icon fa fa-truck"></i>
+          <h4>Fast Parcel Delivery</h4>
+          <p>Nationwide and local delivery with real-time tracking.</p>
+        </div>
+        <div class="service-card">
+          <i class="service-icon fa fa-calendar-alt"></i>
+          <h4>Scheduled Pickup/Drop</h4>
+          <p>Book, reschedule, or track pickups at your convenience.</p>
+        </div>
+        <div class="service-card">
+          <i class="service-icon fa fa-file-invoice"></i>
+          <h4>Easy Billing & Receipts</h4>
+          <p>Get clear invoices, digital receipts, and history anytime.</p>
+        </div>
+        <!-- <div class="service-card">
+          <i class="service-icon fa fa-headset"></i>
+          <h4>Dedicated Customer Support</h4>
+          <p>Our team is just a click away for chat, phone, or mail support.</p>
+        </div> -->
+      </div>
+    </section>
+
+    <!-- Download Brochure & FAQ Section -->
+    <section class="about-faq-section">
+      <div class="about-section">
+        <h3>Download Brochure</h3>
+        <div class="download-center">
+          <button class="velo-action-main" >Download</button>
+        </div>
+      </div>
+      <div class="faq-section">
+        <h3>Frequently Asked Questions</h3>
+        <ul>
+          <li><strong>How do I book a parcel?</strong> Use the Booking Service option in navigation bar above.</li>
+          <li><strong>How can I track my shipment?</strong> Click the Tracking Status option in navigation bar above.</li>
+          <li><strong>Need help?</strong> Contact our support team using the "Contact Support" link in the menu.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="velo-footer" id="contact-info">
+  <div class="footer-content">
+    <div class="footer-logo-col">
+      <span class="velo-footer-logo">VELO</span>
+    </div>
+    <div class="footer-links">
+      <div>
+        <p class="footer-section-title">Services</p>
+        <ul>
+          <li>Booking</li>
+          <li>Tracking</li>
+          <li>Customer Support</li>
+          <li>Account</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-section-title">Company</p>
+        <ul>
+          <li>About</li>
+          <li>Careers</li>
+          <li>Contact</li>
+          <li>Blog</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-section-title">Resources</p>
+        <ul>
+          <li>FAQs</li>
+          <li>Tutorials</li>
+          <li>Policies</li>
+        </ul>
+      </div>
+      <!-- Contact info only in footer, just above subscribe -->
+      <div>
+        <p class="footer-section-title">Contact Info</p>
+        <div class="footer-contact-details">
+          <p><strong>Office Address:</strong> 007, VELO, Trivandrum, India</p>
+          <p><strong>Email:</strong>
+            <a>mail&#64;veloparcel.com</a>
+          </p>
+          <p><strong>Contact:</strong> XXXXXXXXXX</p>
+        </div>
+      </div>
+      <!-- <div>
+        <p class="footer-section-title">Subscribe for Updates</p>
+        <form (submit)="subscribe($event)">
+          <input type="email" placeholder="Work Mail*" class="footer-input"/>
+          <button type="submit" class="footer-sub-btn">Subscribe Now</button>
+        </form>
+      </div> -->
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 VELO Parcel Management. All rights reserved.</span>
+    <div class="footer-social-links">
+      <!-- <a href=""><img src="assets/linkedin-icon.svg" alt="fa-linkedin" /></a>
+      <a href="#"><img src="assets/twitter-icon.svg" alt="Twitter" /></a> -->
+    </div>
+  </div>
+</footer>

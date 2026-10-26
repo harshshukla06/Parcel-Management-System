@@ -1,0 +1,43 @@
+<nav class="velo-navbar">
+  <div class="velo-navbar-container">
+    <!-- Logo -->
+    <div class="velo-navbar-logo">
+      <a (click)="navigateTo('home')">Velo</a>
+    </div>
+
+    <!-- Navigation Links: customer or admin based on `mode` input -->
+    <ul class="velo-navbar-menu" *ngIf="mode !== 'admin'">
+      <li><a (click)="navigateTo('booking')">Book Parcel</a></li>
+      <li><a (click)="navigateTo('tracking')">Track Parcel</a></li>
+      <li><a (click)="navigateTo('previous-bookings')">History</a></li>
+      <li><a (click)="navigateTo('profile')">Profile</a></li>
+    </ul>
+
+    <ul class="velo-navbar-menu" *ngIf="mode === 'admin'">
+      <li><a (click)="navigateTo('home-admin')">Home</a></li>
+      <li><a (click)="navigateTo('tracking-admin')">Tracking</a></li>
+      <li><a (click)="navigateTo('booking-service-admin')">Book Service</a></li>
+      <li><a (click)="navigateTo('delivery-status-admin')">Delivery Status</a></li>
+      <li><a (click)="navigateTo('pickup-scheduling-admin')">Pickup Scheduling</a></li>
+      <li><a (click)="navigateTo('all-bookings-admin')">All Bookings</a></li>
+      <li><a (click)="navigateTo('view-all-feedback')">Feedback</a></li>
+    </ul>
+
+    <!-- Profile Section -->
+    <div class="velo-navbar-profile">
+      <div class="velo-profile-avatar" (click)="toggleProfileMenu()">
+        <span>{{ customerInitial }}</span>
+        
+      </div>
+     <p class = "wel">Welcome{{ customerName ? ', ' + customerName : '' }}</p>
+      
+      <!-- Profile Dropdown Menu -->
+      <div class="velo-profile-menu" *ngIf="showProfileMenu">
+        <a (click)="navigateTo('profile')">My Profile</a>
+        <a (click)="navigateTo('previous-bookings')">My Bookings</a>
+        <hr />
+        <button (click)="logout()" class="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

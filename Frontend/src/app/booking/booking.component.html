@@ -1,0 +1,390 @@
+<app-navbar mode="customer" (onNavigate)="navigateTo($event)"></app-navbar>
+
+<div class="velo-book-bg">
+  <div class="velo-book-grid">
+    <div class="velo-book-form-section">
+
+      <div class="velo-book-header">
+        <h2>Book a Parcel</h2>
+        <p class="velo-intro">Fill in the details to schedule your delivery!</p>
+        <p class ="notice">Our base service rate is ₹50. Additional charges are calculated according to parcel weight, delivery type, and packing preferences. A 5% tax is included. We are committed to transparent pricing—no hidden fees.</p>
+      </div>
+
+      <div class="velo-user-details-card">
+        <div><b>Name:</b> {{ currentUser.name }}</div>
+        <div><b>Address:</b> {{ currentUser.address }}</div>
+        <div><b>Contact:</b> {{ currentUser.contact }}</div>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #bookingForm="ngForm" autocomplete="off">
+
+        <!-- Row 1: Receiver Name & Mobile -->
+        <div class="velo-form-row_two">
+          <div class="velo-fieldfull">
+            <label>Receiver Name<span class="required">*</span></label>
+            <input
+              name="receiverName"
+              [(ngModel)]="booking.receiverName"
+              required
+              minlength="3"
+              pattern="^[A-Za-z][A-Za-z\s]*[A-Za-z]$"
+              #receiverNameRef="ngModel"
+              class="velo-input"
+            />
+            <div *ngIf="receiverNameRef.invalid && (receiverNameRef.dirty || receiverNameRef.touched)" class="error-msg">
+              <div *ngIf="receiverNameRef.errors?.['required']">Receiver name is required.</div>
+                <div *ngIf="receiverNameRef.errors?.['minlength']">At least 3 letters required.</div>
+                <div *ngIf="receiverNameRef.errors?.['pattern']">Must start and end with a letter; only letters and spaces allowed.</div>
+            </div>
+          </div>
+
+          <div class="velo-fieldfull">
+            <label>Receiver Mobile<span class="required">*</span></label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select
+                name="countryCode"
+                [(ngModel)]="user.countryCode"
+                required
+                class="country-code-select velo-select"
+              >
+                <option *ngFor="let country of countries" [value]="country.dialCode">
+                  {{ country.flag }} {{ country.dialCode }}
+                </option>
+              </select>
+
+              <input
+                name="receiverMobile"
+                type="tel"
+                [(ngModel)]="booking.receiverMobile"
+                required
+                pattern="^[6-9][0-9]{9}$"
+                #receiverMobileRef="ngModel"
+                style="flex:1"
+                class="velo-input"
+              />
+
+              <!-- pincode is selected in address section below; booking.receiverPin will be populated from user.pincode -->
+            </div>
+
+            <div class="error-msg">
+              <div *ngIf="receiverMobileRef.invalid && (receiverMobileRef.dirty || receiverMobileRef.touched)">
+                <div *ngIf="receiverMobileRef.errors?.['required']">Mobile number is required.</div>
+                <div *ngIf="receiverMobileRef.errors?.['pattern']">Enter 10 digits starting with 6-9 only.</div>
+              </div>
+                <!-- PIN validation is provided by the address pincode select below (user.pincode) -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Row 2: Country, State, City, Pincode -->
+        <div class="address-row">
+          <div class="velo-field address-field">
+            <label for="country">Country<span class="required">*</span></label>
+            <select id="country" name="country" [(ngModel)]="user.country" (change)="onCountryChange()" required class="velo-select">
+              <option value="" disabled>Select country</option>
+              <option *ngFor="let c of countries" [value]="c.name">{{ c.name }}</option>
+            </select>
+          </div>
+          <div class="velo-field address-field">
+            <label for="state">State<span class="required">*</span></label>
+            <select id="state" name="state" [(ngModel)]="user.state" (change)="onStateChange()" required class="velo-select" [disabled]="!states.length">
+              <option value="" disabled>Select state</option>
+              <option *ngFor="let s of states" [value]="s.name">{{ s.name }}</option>
+            </select>
+          </div>
+          <div class="velo-field address-field">
+            <label for="city">City<span class="required">*</span></label>
+            <select id="city" name="city" [(ngModel)]="user.city" (change)="onCityChange()" required class="velo-select" [disabled]="!cities.length">
+              <option value="" disabled>Select city</option>
+              <option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</option>
+            </select>
+          </div>
+          <div class="velo-field address-field">
+            <label for="pincode">Pincode<span class="required">*</span></label>
+            <select id="pincode" name="pincode" [(ngModel)]="user.pincode" (change)="onPincodeChange()" required class="velo-select" [disabled]="!pincodes.length">
+              <option value="" disabled>Select pincode</option>
+              <option *ngFor="let p of pincodes" [value]="p">{{ p }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 3: House Number, Street, Landmark -->
+        <div class="address-row2">
+          <div class="velo-field">
+            <label for="houseNumber">House Number<span class="required">*</span></label>
+            <input
+              id="houseNumber"
+              name="houseNumber"
+              type="text"
+              [(ngModel)]="user.houseNumber"
+              placeholder="House / Flat No"
+              required
+              class="velo-input"
+              #houseNumber="ngModel"
+            />
+            <div *ngIf="houseNumber.invalid && (houseNumber.dirty || houseNumber.touched)" class="error-msg">
+              <div *ngIf="houseNumber.errors?.['required']">House number is required.</div>
+            </div>
+          </div>
+
+          <div class="velo-field">
+            <label for="street">Street<span class="required">*</span></label>
+            <input
+              id="street"
+              name="street"
+              type="text"
+              [(ngModel)]="user.street"
+              placeholder="Enter street name"
+              required
+              class="velo-input"
+              maxlength="40"
+                pattern="^(?=(.*[A-Za-z]){3,})[A-Za-z ,]+$"
+              #street="ngModel"
+            />
+            <div *ngIf="street.invalid && (street.dirty || street.touched)" class="error-msg">
+              <div *ngIf="street.errors?.['required']">Street is required.</div>
+                <div *ngIf="street.errors?.['pattern']">Street must contain at least 3 letters and only letters, spaces, commas.</div>
+            </div>
+          </div>
+
+          <div class="velo-field">
+            <label for="landmark">Landmark</label>
+            <input
+              id="landmark"
+              name="landmark"
+              type="text"
+              [(ngModel)]="user.landmark"
+              placeholder="Enter landmark"
+              class="velo-input"
+              maxlength="40"
+                pattern="^(?=(.*[A-Za-z]){3,})[A-Za-z ,]+$"
+              #landmark="ngModel"
+            />
+            <div *ngIf="landmark.invalid && (landmark.dirty || landmark.touched)" class="error-msg">
+                <div *ngIf="landmark.errors?.['pattern']">Landmark must contain at least 3 letters if provided.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Receiver Pin, Parcel Weight -->
+        <div class="velo-form-row_two">
+          <div class="velo-fieldfull">
+            <label>Parcel Weight (grams)<span class="required">*</span></label>
+            <input
+              name="parcelWeight"
+              type="number"
+              min="1"
+              max="19999000"
+              [(ngModel)]="booking.parcelWeight"
+              (ngModelChange)="computeCharges()"
+              required
+              class="velo-input"
+            />
+            <div class="hint">Maximum allowed: 19,999,000 g</div>
+          </div>
+        </div>
+
+        <!-- Row 4b: Distance -->
+        <div class="velo-form-row_two">
+          <div class="velo-fieldfull">
+            <label>Distance (km)<span class="required">*</span></label>
+            <input
+              name="distanceKm"
+              type="number"
+              min="1"
+              step="1"
+              [(ngModel)]="booking.distanceKm"
+              (change)="onDistanceChange()"
+              required
+              class="velo-input"
+            />
+            <div *ngIf="booking.distanceKm && booking.distanceKm > 100" class="error-msg">
+              Same-day delivery unavailable for distances greater than 100 km.
+            </div>
+          </div>
+        </div>
+
+        <div class="velo-fieldfull">
+  <label>Parcel Contents<span class="required">*</span></label>
+  <select
+    name="parcelContentsDescription"
+    [(ngModel)]="booking.parcelContentsDescription"
+    required
+    class="velo-select"
+  >
+    <option value="" disabled selected>Select parcel content</option>
+    <option value="Clothes and textiles">Clothes and textiles</option>
+    <option value="Stationary and electronics">Stationary and electronics</option>
+    <option value="Medical supplies">Medical supplies</option>
+    <option value="Documents">Documents</option>
+    <option value="Household goods">Household goods</option>
+    <option value="Gift items">Gift items</option>
+    <option value="Personal accessories">Personal accessories</option>
+  </select>
+</div>
+
+
+        <!-- Row 6: Delivery Type & Packing Preference -->
+        <div class="velo-form-row_two">
+          <div class="velo-fieldfull">
+            <label>Delivery Type<span class="required">*</span></label>
+            <select
+  name="parcelDeliveryType"
+  [(ngModel)]="booking.parcelDeliveryType"
+  required
+  (change)="onPickupOrDeliveryTypeChange()"
+  class="velo-select"
+>
+  <option value="" disabled>Select</option>
+  <option value="standard">Standard [INR 30]</option>
+  <option value="express">Express [INR 80]</option>
+          <option *ngIf="canUseWithin24Hours()" value="sameday">Within 24 hours [INR 150]</option>
+</select>
+          </div>
+          <div class="velo-fieldfull">
+            <label>Packing Preference<span class="required">*</span></label>
+             <select
+ name="parcelPackingPreference"
+  [(ngModel)]="booking.parcelPackingPreference"
+required
+                (change)="computeCharges()"
+                class="velo-select"
+           >
+              <option value="" disabled>Select</option>
+              <option value="basic">Basic [INR 10]</option>
+              <option value="premium">Premium [INR 30]</option>
+            </select>
+          </div>
+        </div>        <!-- Row 7: Pickup & Dropoff Time -->
+        <div class="velo-form-row_two">
+          <div class="velo-fieldfull">
+            <label>Pickup Time<span class="required">*</span></label>
+            <input
+              name="parcelPickupTime"
+              type="datetime-local"
+              [(ngModel)]="booking.parcelPickupTime"
+              [min]="minPickupDateTime"
+              (change)="onPickupOrDeliveryTypeChange()"
+              required
+              class="velo-input"
+            />
+            <div class="hint">Earliest pickup: <small>{{ minPickupDateTime }}</small></div>
+          </div>
+
+          <div class="velo-fieldfull">
+            <label>Dropoff Time<span class="required">*</span></label>
+            <input
+              name="parcelDropoffTime"
+              type="datetime-local"
+              [(ngModel)]="booking.parcelDropoffTime"
+              [min]="minDropoffDateTime"
+              [readonly]="booking.parcelDeliveryType === 'sameday'"
+              required
+              class="velo-input"
+            />
+            <div class="hint">Dropoff must be after pickup. Minimum: <small>{{ minDropoffDateTime || '—' }}</small></div>
+            <div *ngIf="sameDayNotice" class="error-msg">{{ sameDayNotice }}</div>
+          </div>
+        </div>
+        <!-- Success Message -->
+        <div *ngIf="bookingId && !showBookingModal" class="velo-success">
+          <p>✅ Booking Successful! ID: <b>{{ bookingId }}</b></p>
+          <p>Estimated Cost: ₹{{ successCost | number:'1.2-2' }}</p>
+          <p>
+            Proceed to
+            <a [routerLink]="['/payment']">payment</a> to complete booking.
+          </p>
+        </div>
+
+        <!-- Booking modal popup -->
+        <div *ngIf="showBookingModal" class="velo-modal-overlay">
+          <div class="velo-modal">
+            <h3>Booking Created</h3>
+            <p>Booking ID - <strong>{{ bookingId }}</strong></p>
+            <p>Amount: <strong>₹{{ successCost || charges.total }}</strong></p>
+            <div class="velo-modal-actions">
+              <button class="velo-btn-blue" (click)="goToPaymentForBooking()">Go to Payment</button>
+              <button class="velo-btn-grey" (click)="closeBookingModal()">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="velo-buttons">
+          <button type="button" (click)="onReset()">Reset</button>
+          <button type="submit" [disabled]="!bookingForm.form.valid">Book Now</button>
+        </div>
+      </form>
+
+      <div *ngIf="error" class="velo-error">{{ error }}</div>
+    </div>
+
+    <!-- Right-side charges summary -->
+    <!-- <aside class="velo-book-summary">
+      <h3>Estimated Charges</h3>
+      <div class="charge-row"><span>Base:</span><span>₹{{ charges.base || 0 }}</span></div>
+      <div class="charge-row"><span>Weight Charge:</span><span>₹{{ charges.weightCharge || 0 }}</span></div>
+      <div class="charge-row"><span>Delivery Charge:</span><span>₹{{ charges.deliveryCharge || 0 }}</span></div>
+      <div class="charge-row"><span>Packing:</span><span>₹{{ charges.packingCharge || 0 }}</span></div>
+      <div class="charge-row"><span>Subtotal:</span><span>₹{{ charges.subtotal || 0 }}</span></div>
+      <div class="charge-row"><span>Tax:</span><span>₹{{ charges.tax || 0 }}</span></div>
+      <hr />
+      <div class="charge-total"><span>Total:</span><span>₹{{ charges.total || 0 }}</span></div>
+      <p class="small-note">Rates are estimates. Final amount may vary slightly at checkout.</p>
+    </aside>
+  </div>
+   -->
+    <!-- Floating estimated price (bottom-right) -->
+    <div class="velo-price-floater" title="Estimated price breakdown">
+      <div class="floater-inner">
+        <div class="floater-top">
+          <div class="floater-label">Estimated Charges</div>
+          <div class="floater-price">
+  ₹{{ charges.weightCharge === 0 ? 0 : (charges.total | number:'1.2-2') }}
+</div>
+
+        </div>
+        <div class="floater-breakdown">
+          <div class="bd-row">
+  <span>Base</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.base | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row">
+  <span>Weight</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.weightCharge | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row">
+  <span>Delivery</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.deliveryCharge | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row">
+  <span>Packing</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.packingCharge | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row small">
+  <span>Subtotal</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.subtotal | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row small">
+  <span>Tax (5%)</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.tax | number:'1.2-2') }}</span>
+</div>
+
+<div class="bd-row total">
+  <span>Total</span>
+  <span>₹{{ charges.weightCharge === 0 ? 0 : (charges.total | number:'1.2-2') }}</span>
+</div>
+        </div>
+        <div class="floater-sub" *ngIf="charges.weightCharge !== 0">
+  Click 'Book Now' to confirm
+</div>
+
+      </div>
+    </div>
+</div>

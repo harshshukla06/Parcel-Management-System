@@ -1,0 +1,68 @@
+<div class="feedback-container">
+
+  <form *ngIf="!statusChecked" (ngSubmit)="checkStatus()" #statusForm="ngForm">
+    <h2>Enter your details to give feedback</h2>
+
+    <div class="form-field">
+      <label>User ID</label>
+      <input name="userId" [(ngModel)]="userId" required />
+    </div>
+
+    <div class="form-field">
+      <label>Booking ID</label>
+      <input name="bookingId" [(ngModel)]="bookingId" required />
+    </div>
+
+    <button type="submit" [disabled]="statusForm.invalid || loading">
+      {{ loading ? 'Checking...' : 'Check Status' }}
+    </button>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </form>
+
+  <div *ngIf="statusChecked && !thankYou">
+    <div *ngIf="bookingStatus === 'pending'">
+      <p>Please give your valuable feedback once the parcel is delivered.</p>
+    </div>
+
+    <div *ngIf="bookingStatus === 'cancelled'">
+      <h2>Booking was cancelled</h2>
+      <p>Please give your valuable inputs, we will definitely look into it.</p>
+      <textarea [(ngModel)]="feedbackText" placeholder="Your feedback" rows="4"></textarea>
+      <button (click)="submitCancelledFeedback()" [disabled]="!feedbackText">Submit</button>
+    </div>
+
+    <div *ngIf="bookingStatus === 'delivered'">
+      <h2>Feedback for your delivered parcel</h2>
+
+      <form (ngSubmit)="submitFeedback()" #feedbackForm="ngForm" autocomplete="off">
+
+        <div class="form-field">
+          <label>How was the service?</label>
+          <select name="serviceRating" [(ngModel)]="feedback.serviceRating" required>
+            <option value="" disabled selected>Select rating</option>
+            <option *ngFor="let star of [1,2,3,4,5]" [value]="star">{{ star }} Star{{ star > 1 ? 's' : '' }}</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Would you like to give suggestions?</label>
+          <textarea name="suggestions" [(ngModel)]="feedback.suggestions"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Please give a note on what you liked the most</label>
+          <textarea name="likedMost" [(ngModel)]="feedback.likedMost"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="feedbackForm.invalid">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="thankYou">
+    <h2>Thank you for your feedback!</h2>
+    <p *ngIf="countdown > 0">You will be redirected to home page in {{countdown}} second{{countdown > 1 ? 's' : ''}}.</p>
+  </div>
+
+</div>

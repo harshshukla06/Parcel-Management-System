@@ -1,0 +1,38 @@
+<app-navbar mode="customer" (onNavigate)="navigateTo($event)"></app-navbar>
+
+<div class="velo-track-bg">
+  <div class="velo-track-container">
+    <h2>Track Your Parcel</h2>
+    <p>Enter your Booking ID below to see the status of your parcel.</p>
+
+    <form (ngSubmit)="onTrack()" #trackForm="ngForm" autocomplete="off">
+      <input name="bookingId" [(ngModel)]="bookingIdInput" placeholder="Enter Booking ID" required class="velo-input" />
+      <button type="submit" [disabled]="!trackForm.form.valid" class="velo-btn">Track</button>
+    </form>
+
+    <div *ngIf="loading" class="velo-loading">Fetching parcel status...</div>
+
+    <table *ngIf="bookingDetails" class="velo-track-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Receiver Name</th>
+          <th>Receiver Address</th>
+          <th>Date of Booking</th>
+          <th>Parcel Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ bookingDetails.bookingId }}</td>
+          <td>{{ bookingDetails.receiverName || bookingDetails.recName || bookingDetails.recipientName || bookingDetails.receiver || bookingDetails.receiver_name }}</td>
+          <td>{{ bookingDetails.receiverAddress || bookingDetails.recAddress || bookingDetails.recipientAddress || bookingDetails.receiver_address }}</td>
+          <td>{{ bookingDetails.bookingDate | date:'mediumDate' }}</td>
+          <td>{{ bookingDetails.parcelStatus || bookingDetails.parcel_status }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="errorMsg" class="velo-error">{{ errorMsg }}</div>
+  </div>
+</div>

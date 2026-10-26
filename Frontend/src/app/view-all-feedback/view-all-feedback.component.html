@@ -1,0 +1,47 @@
+<header class="velo-header light fixed-header">
+  <nav class="velo-navbar">
+    <div class="velo-navbar-left">
+      <span class="velo-navbar-logo">VELO Admin</span>
+    </div>
+    <div class="velo-navbar-center">
+      <button (click)="navigateTo('home-admin')" class="velo-navbar-btn">Home</button>
+      <button (click)="navigateTo('tracking-admin')" class="velo-navbar-btn">Tracking</button>
+      <button (click)="navigateTo('booking-service-admin')" class="velo-navbar-btn">Book Service</button>
+      <button (click)="navigateTo('delivery-status-admin')" class="velo-navbar-btn">Delivery Status</button>
+      <button (click)="navigateTo('pickup-scheduling-admin')" class="velo-navbar-btn">Pickup Scheduling</button>
+      <button (click)="navigateTo('all-bookings-admin')" class="velo-navbar-btn">View All Bookings</button>
+    </div>
+    <div class="velo-navbar-right">
+      <button (click)="navigateTo('logout')" class="velo-navbar-btn logout-btn">Logout</button>
+    </div>
+  </nav>
+  
+</header>
+<div class="admin-feedbacks-container">
+  <h2>All Customers Feedback</h2>
+  <div *ngIf="loading" class="loading-msg">Loading feedbacks...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+  <div *ngIf="!loading && feedbackList.length === 0 && !error" class="no-feedback-msg">No feedbacks found.</div>
+  
+  <table class="admin-feedbacks-table" *ngIf="!loading && feedbackList.length > 0">
+    <thead>
+      <tr>
+        <th>Booking Id</th>
+        <!-- <th>Order Id</th> -->
+        <th>Time</th>
+        <th>Description</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fb of feedbackList">
+        <td>{{ fb.orderId }}</td>
+        <!-- <td>{{ fb.bookingId || 'N/A' }}</td> -->
+        <td>{{ fb.dateTime | date:'medium' }}</td>
+        <td>{{ fb.feedbackDescription }}</td>
+        <td>{{ fb.rating }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

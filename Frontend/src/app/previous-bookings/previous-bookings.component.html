@@ -1,0 +1,69 @@
+<app-navbar mode="customer" (onNavigate)="navigateTo($event)"></app-navbar>
+
+<div class="velo-prev-bg">
+  <div class="velo-prev-container">
+    <h2>Your Previous Bookings</h2>
+
+    <!-- Filters -->
+    <form class="velo-prev-filters" (ngSubmit)="onApplyFilter()">
+      <input [(ngModel)]="filter.bookingId" name="bookingId" placeholder="Booking ID" class="velo-filter-input" />
+      <input [(ngModel)]="filter.bookingDate" name="bookingDate" placeholder="Booking Date" class="velo-filter-input" type="date" />
+      <select [(ngModel)]="filter.status" name="status" class="velo-filter-input">
+        <option value="">Status</option>
+        <option value="Booked">Booked</option>
+        <option value="In Transit">In Transit</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button type="submit" class="velo-btn-grey">Apply Filters</button>
+      <button type="button" class="velo-btn-grey" (click)="onResetFilters()">Reset</button>
+    </form>
+
+    <!-- Table -->
+    <div class="velo-table-wrapper">
+      <table class="velo-prev-table">
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Booking ID</th>
+            <th>Booking Date</th>
+            <th>Receiver Name</th>
+            <th>Delivered Address</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of paginatedBookings">
+            <td>{{ booking.customerId }}</td>
+            <td>{{ booking.bookingId }}</td>
+            <td>{{ booking.bookingDate | date:'mediumDate' }}</td>
+            <td>{{ booking.recName }}</td>
+            <td>{{ booking.recAddress }}</td>
+            <td>₹{{ booking.amount }}</td>
+            <td>{{ booking.status }}</td>
+            <td>
+              <button *ngIf="isDelivered(booking.status)" class="velo-btn-blue" (click)="goToFeedback(booking)">Fill Feedback</button>
+              <button *ngIf="isPaymentPending(booking.status)" class="velo-btn-green" (click)="goToPayment(booking)">Pay Now</button>
+              <button *ngIf="!isDelivered(booking.status) && booking.status?.toString().toLowerCase() !== 'cancelled'" class="velo-btn-red" (click)="cancelBooking(booking)">Cancel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="paginatedBookings.length === 0" class="velo-empty-table">
+        No bookings found for current filter.
+      </div>
+    </div>
+
+    <!-- Pagination and Export -->
+    <div class="velo-prev-paginate">
+      <button class="velo-btn-grey" (click)="prevPage()" [disabled]="pageIndex === 0">Prev</button>
+      <span>Page {{ pageIndex + 1 }} of {{ totalPages }}</span>
+      <button class="velo-btn-grey" (click)="nextPage()" [disabled]="pageIndex+1 >= totalPages">Next</button>
+      <button class="velo-btn-red" *ngIf="allBookings.length > 10" (click)="exportToXLS()">Download as Excel</button>
+      <button class="velo-btn-blue" *ngIf="allBookings.length > 10" (click)="exportToPDF()">Download as PDF</button>
+    </div>
+  </div>
+</div>

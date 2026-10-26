@@ -1,0 +1,170 @@
+.velo-payment-bg {
+  background: #f3f8fe;
+  min-height: 100vh;
+  padding: 42px 0;
+}
+
+/* MAIN PAYMENT BOX - WIDER & RESPONSIVE */
+.velo-payment-box {
+  background: #fff;
+  margin: 0 auto;
+  max-width: 960px;    /* wider! */
+  width: 94vw;         /* nearly full page width */
+  border-radius: 18px;
+  padding: 36px 60px;
+  box-shadow: 0 4px 30px #00448814;
+  box-sizing: border-box;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 750px) {
+  .velo-payment-box {
+    max-width: 99vw;
+    width: 99vw;
+    padding: 16px 2vw;
+  }
+}
+
+/* Heading and subtitle */
+h2 {
+  color: #002a7f;
+  margin-bottom: 22px;
+}
+.velo-payment-methods {
+  background-color: #1177ca;
+  padding: 20px 0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: stretch;
+  min-width: 158px;
+}
+
+.velo-payment-methods button {
+  background: #1f8bf5;
+  color: #fff;
+  border: none;
+  font-size: 1.19rem;
+  border-radius: 10px;
+  /* width: 50px; */
+  /* padding: 22px 10px 18px 22px; */
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #00599a13;
+  transition: background 0.1s, box-shadow 0.1s;
+}
+.velo-payment-methods button.selected,
+.velo-payment-methods button:hover {
+  background: #0981d1;
+  box-shadow: 0 4px 16px #00549933;
+}
+.velo-payment-methods img.velo-option-icon {
+  max-height: 34px;
+  width: 50px;
+  margin-right: 10px;
+}
+
+.velo-payment-due {
+  font-size: 1.22rem;
+  margin-bottom: 28px;
+  color: #154872;
+}
+.velo-amount {
+  font-size: 2.18rem;
+  font-weight: bold;
+  color: #da3131;
+}
+
+/* Form fields */
+.velo-field {
+  margin-bottom: 20px;
+}
+.velo-row {
+  display: flex;
+  gap: 13px;
+}
+@media (max-width: 600px) {
+  .velo-row { flex-direction: column; gap: 0; }
+}
+.velo-input {
+  border: 1.3px solid #b6c8dc;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 1.10rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+}
+.velo-input:focus {
+  border-color: #1177ca;
+}
+
+/* Buttons */
+.velo-btn-blue, .velo-btn-red, .velo-btn-grey {
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-right: 12px;
+  margin-bottom: 12px;
+}
+.velo-btn-blue { background: #1177ca; color: #fff; }
+.velo-btn-blue:hover { background: #094e82; }
+.velo-btn-red { background: linear-gradient(to right,#ff786d,#fc5951); color: #fff; }
+.velo-btn-red:hover { background: linear-gradient(to right,#eb4a38,#de2343); }
+.velo-btn-grey { background: #f7f7fa; color: #444; }
+.velo-btn-grey:hover { background: #d3e3f0; }
+
+/* Validation error */
+.velo-error {
+  color: #e2340e;
+  font-size: 0.98rem;
+  margin-top: 2px;
+  display: block;
+}
+
+/* Confirmation overlay */
+.velo-confirm-overlay {
+  background: #002a7f25;
+  position: fixed;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+.velo-confirm-box {
+  background: white;
+  padding: 36px 30px;
+  border-radius: 11px;
+  text-align: center;
+  box-shadow: 0 6px 32px #0044881a;
+}
+
+.velo-payment-result {
+  margin-top: 30px;
+}
+.velo-payment-result table {
+  width: 100%;
+  margin-bottom: 16px;
+  font-size: 1.08rem;
+}
+.velo-payment-result td {
+  padding: 8px 18px;
+  text-align: left;
+}
+
+@media (max-width: 500px) {
+  .velo-payment-result table, .velo-payment-box {
+    font-size: 1rem;
+    padding: 10px 3vw;
+  }
+}

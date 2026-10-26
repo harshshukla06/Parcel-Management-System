@@ -1,0 +1,256 @@
+.velo-dash-bg {
+  min-height: 100vh;
+  background: linear-gradient(to right, #e9f0fb 65%, #fafdff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-top:60px;
+}
+
+.velo-dash-center-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px #00406625;
+  width: 1150px;
+  max-width: 96vw;
+  padding: 32px 36px 20px 36px;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.dashboard-title {
+  font-size: 2.1rem;
+  font-weight: bold;
+  color: #1177ca;
+  letter-spacing: 1.3px;
+}
+.dashboard-subtitle {
+  color: #666;
+  margin-top: 3px;
+  font-size: 1.1rem;
+}
+
+.dashboard-content {
+  display: flex;
+  gap: 36px;
+}
+.dashboard-section {
+  flex: 1;
+}
+.left .flip-cards-row { display: flex; gap: 22px; margin-bottom: 30px;}
+.flip-card.bold {
+  background: #1177ca;
+  color: #fff;
+  border-radius: 14px;
+  width: 150px; height: 115px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 1.03rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px #1177ca40;
+  transition: transform 0.14s;
+}
+.flip-card.bold:hover { transform: scale(1.06); background: #273eae; }
+.flip-count { font-size: 2.05rem; font-weight: 800; letter-spacing: 1.4px; }
+
+.pie-chart-box {
+  background: #ddeffd;
+  border-radius: 13px;
+  margin-top: 15px;
+  padding: 22px 0;
+  box-shadow: 0 2px 10px #1177ca15;
+  text-align: center;
+}
+.pie-placeholder {
+  width: 104px; height: 104px;
+  background: #b8e7fa;
+  border-radius: 50%; margin: 18px auto 5px auto;
+  border: 4px solid #1177ca77;
+}
+
+.dashboard-section.right {
+  display: flex; flex-direction: column;
+  justify-content: flex-start;
+}
+.recent-activity-block {
+  background: #faf9f7;
+  border-radius: 14px;
+  border-width: 2.5px solid rgb(20, 0, 0);
+  padding: 18px 18px 10px 18px;
+  box-shadow: 0 4px 14px #fae0a040;
+  min-height: 340px;
+}
+.recent-activity-block h4 {
+  color: #241101;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.recent-activity-block ul {
+  padding: 0; margin: 0; list-style: none;
+}
+.activity-parcel { font-weight: 600; color: #1177ca; }
+.activity-status { font-weight: 600; color: #e36a00; }
+.activity-time { color: #888; font-size: 0.95rem; margin-left: 12px; }
+
+/* Home Button */
+.home-btn {
+  display: block; margin: 30px auto 0 auto;
+  background: #e36a00;
+  color: #fff; font-size: 1.16rem;
+  border-radius: 8px;
+  padding: 11px 40px;
+  font-weight: 700; cursor: pointer; border: none;
+}
+.home-btn:hover { background: #ff8900; }
+
+/* Floating fixed action buttons */
+.suggestion-fab {
+  position: fixed; right: 28px; bottom: 38px;
+  z-index: 52;
+  width: 61px; height: 61px;
+  border-radius: 50%; font-size: 2.1rem; background: #1177ca;
+  color: #fff; border: none; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 14px #1177ca33; cursor: pointer;
+  transition: box-shadow 0.17s;
+}
+.suggestion-fab:hover { background: #0d285c; }
+
+.voucher-fab {
+  position: fixed; right: 28px; bottom: 112px;
+  z-index: 51;
+  width: 138px; height: 48px;
+  background: #f7c434; color: #854b01;
+  border-radius: 28px; border: none;
+  font-size: 1.17rem; font-weight: 700; box-shadow: 0 2px 12px #f7c43439;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  cursor: pointer; overflow: visible;
+  transition: background 0.17s;
+}
+.voucher-fab:hover { background: #fdac05; }
+.voucher-label { font-size: 1.13rem; }
+.pop-stars {
+  display: flex; gap: 2px; margin-left: 2px; animation: popstars 0.7s linear;
+  font-size: 1.22rem;
+}
+@keyframes popstars {
+  0% { transform: scale(3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+.velo-fieldfull {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1 1 47%;
+}
+.profile-wrapper {
+  position: relative;
+  margin-left: 16px;
+}
+.profile-circle {
+  width: 44px; height: 44px;
+  background: #1177ca;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 2px 13px #1767c41a;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-circle:hover { background: #033b66; }
+.profile-dropdown {
+  position: absolute;
+  right: 0; top: 54px;
+  background: white;
+  box-shadow: 0 4px 22px #00336630;
+  border-radius: 11px;
+  min-width: 155px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.profile-dropdown button {
+  background: none;
+  border: none;
+  color: #1177ca;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s, color .13s;
+}
+.profile-dropdown button:hover {
+  background: #e5f0fd;
+  color: #022b56;
+}
+.velo-header.light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9vw 0 9vw;
+  background: transparent;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+.dashboard-actions-row {
+display: flex;
+justify-content: flex-start;  gap: 16px;
+ margin-top: 32px;
+}
+
+
+.feedback-btn {
+display: block; margin: 30px auto 0 auto;
+  background: #e36a00;
+  color: #fff; font-size: 1.16rem;
+  border-radius: 8px;
+  padding: 11px 40px;
+  font-weight: 700; cursor: pointer; border: none;
+}
+.feedback-btn:hover {
+background: #ff8900;
+}

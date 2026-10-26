@@ -1,0 +1,74 @@
+<header class="velo-header light fixed-header">
+  <nav class="velo-navbar">
+    <div class="velo-navbar-left">
+      <span class="velo-navbar-logo">VELO Admin</span>
+    </div>
+    <div class="velo-navbar-center">
+      <button (click)="navigateTo('home-admin')" class="velo-navbar-btn">Home</button>
+      <button (click)="navigateTo('tracking-admin')" class="velo-navbar-btn">Tracking</button>
+      <button (click)="navigateTo('booking-service-admin')" class="velo-navbar-btn">Book Service</button>
+      <button (click)="navigateTo('delivery-status-admin')" class="velo-navbar-btn">Delivery Status</button>
+      <button (click)="navigateTo('pickup-scheduling-admin')" class="velo-navbar-btn">Pickup Scheduling</button>
+      <button (click)="navigateTo('all-bookings-admin')" class="velo-navbar-btn">View All Bookings</button>
+      <button (click)="navigateTo('view-all-feedback')" class="velo-navbar-btn">Feedback</button>
+    </div>
+    <div class="velo-navbar-right">
+      <button (click)="navigateTo('logout')" class="velo-navbar-btn logout-btn">Logout</button>
+    </div>
+  </nav>
+  
+</header>
+<div class="velo-track-bg">
+  <div class="velo-track-container">
+    <h2>Track a Parcel</h2>
+    <p>Enter the Booking ID you want to track.</p>
+
+    <form (ngSubmit)="onTrack()" #trackForm="ngForm" autocomplete="off">
+      <input name="bookingId"
+             [(ngModel)]="bookingIdInput"
+             #bookingId="ngModel"
+             pattern="^Bk\d{6}$"
+             placeholder="Enter Booking ID (BkXXXXXX)"
+             required
+             class="velo-input" />
+
+      <div *ngIf="bookingId.invalid && (bookingId.touched || bookingId.dirty)" class="velo-input-error">
+        <div *ngIf="bookingId.errors?.['required']">Booking ID is required.</div>
+        <div *ngIf="bookingId.errors?.['pattern']">(Input format "Bk123456" ).</div>
+      </div>
+
+      <button type="submit" [disabled]="!trackForm.form.valid" class="velo-btn">Track</button>
+    </form>
+
+    <div *ngIf="loading" class="velo-loading">Fetching parcel status...</div>
+
+    <table *ngIf="bookingDetails" class="velo-track-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Sender Name</th>
+          <th>Sender Contact</th>
+          <th>Sender Address</th>
+          <th>Receiver Name</th>
+          <th>Receiver Address</th>
+          <th>Date of Booking</th>
+          <th>Parcel Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ bookingDetails.bookingId }}</td>
+          <td>{{ bookingDetails.senderName || bookingDetails.sender || bookingDetails.fromName }}</td>
+          <td>{{ bookingDetails.senderContact || bookingDetails.senderMobile || bookingDetails.senderPhone }}</td>
+          <td>{{ bookingDetails.senderAddress || bookingDetails.senderAddr || bookingDetails.fromAddress }}</td>
+          <td>{{ bookingDetails.receiverName || bookingDetails.recName || bookingDetails.recipientName }}</td>
+          <td>{{ bookingDetails.receiverAddress || bookingDetails.recAddress || bookingDetails.recipientAddress }}</td>
+          <td>{{ bookingDetails.bookingDate | date:'mediumDate' }}</td>
+          <td>{{ bookingDetails.parcelStatus }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="errorMsg" class="velo-error">{{ errorMsg }}</div>
+  </div>
+</div>

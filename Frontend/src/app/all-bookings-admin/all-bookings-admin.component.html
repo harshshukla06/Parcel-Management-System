@@ -1,0 +1,73 @@
+<header class="velo-header light fixed-header">
+  <nav class="velo-navbar">
+    <div class="velo-navbar-left">
+      <span class="velo-navbar-logo">VELO Admin</span>
+    </div>
+    <div class="velo-navbar-center">
+      <button (click)="navigateTo('home-admin')" class="velo-navbar-btn">Home</button>
+      <button (click)="navigateTo('tracking-admin')" class="velo-navbar-btn">Tracking</button>
+      <button (click)="navigateTo('booking-service-admin')" class="velo-navbar-btn">Book Service</button>
+      <button (click)="navigateTo('delivery-status-admin')" class="velo-navbar-btn">Delivery Status</button>
+      <button (click)="navigateTo('pickup-scheduling-admin')" class="velo-navbar-btn">Pickup Scheduling</button>
+      <button (click)="navigateTo('all-bookings-admin')" class="velo-navbar-btn">View All Bookings</button>
+      <button (click)="navigateTo('view-all-feedback')" class="velo-navbar-btn">Feedback</button>
+    </div>
+    <div class="velo-navbar-right">
+      <button (click)="navigateTo('logout')" class="velo-navbar-btn logout-btn">Logout</button>
+    </div>
+  </nav>
+  
+</header>
+<div class="filters">
+  <input placeholder="Customer ID" [(ngModel)]="filters.customerId" (input)="applyFilters()"/>
+  <input placeholder="Booking ID" [(ngModel)]="filters.bookingId" (input)="applyFilters()"/>
+  <input placeholder="Booking Date" type="date" [(ngModel)]="filters.bookingDate" (input)="applyFilters()"/>
+  <select [(ngModel)]="filters.status" (change)="applyFilters()">
+    <option value="">All Status</option>
+    <option *ngFor="let s of statusOptions" [value]="s.key">{{ s.label }}</option>
+  </select>
+  <button class="export-btn" (click)="exportCurrentGrid()" title="Download visible rows as Excel/CSV">Download Visible</button>
+  <button class="export-btn pdf" (click)="exportCurrentGridPdf()" title="Download visible rows as PDF">Download PDF</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Customer ID</th>
+      <th>Customer Name</th>
+      <th>Booking ID</th>
+      <th>Booking Date</th>
+      <th>Receiver Name</th>
+          <th>Receiver Address</th>
+      <th>Amount</th>
+          <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let b of paged; let i = index">
+      <td>{{ page * pageSize + i + 1 }}</td>
+      <td>{{ b.customerId }}</td>
+      <td>{{ b.customerName }}</td>
+      <td>{{ b.bookingId }}</td>
+      <td>{{ b.bookingDate | date:'short' }}</td>
+      <td>{{ b.receiverName }}</td>
+      <td>{{ b.receiverAddress || '—' }}</td>
+      <td>₹{{ b.amount }}</td>
+      <td>{{ b.parcelStatus || '—' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button [disabled]="page === 0" (click)="changePage(page - 1)">Prev</button>
+  <span>Page {{ page + 1 }} of {{ pageCount() }}</span>
+  <button [disabled]="(page + 1) >= pageCount()" (click)="changePage(page + 1)">Next</button>
+</div>
+
+<!-- Export options -->
+<div *ngIf="filtered.length > 10">
+  <button (click)="exportExcel()">Download Excel</button>
+  <button (click)="exportPdf()">Download PDF</button>
+</div>

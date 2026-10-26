@@ -1,0 +1,91 @@
+<header class="velo-header light fixed-header">
+  <nav class="velo-navbar">
+    <div class="velo-navbar-left">
+      <span class="velo-navbar-logo">VELO Admin</span>
+    </div>
+    <div class="velo-navbar-center">
+      <button (click)="navigateTo('home-admin')" class="velo-navbar-btn">Home</button>
+      <button (click)="navigateTo('tracking-admin')" class="velo-navbar-btn">Tracking</button>
+      <button (click)="navigateTo('booking-service-admin')" class="velo-navbar-btn">Book Service</button>
+      <button (click)="navigateTo('delivery-status-admin')" class="velo-navbar-btn">Delivery Status</button>
+      <button (click)="navigateTo('pickup-scheduling-admin')" class="velo-navbar-btn">Pickup Scheduling</button>
+      <button (click)="navigateTo('all-bookings-admin')" class="velo-navbar-btn">View All Bookings</button>
+      <button (click)="navigateTo('view-all-feedback')" class="velo-navbar-btn">Feedback</button>
+    </div>
+    <div class="velo-navbar-right">
+      <button (click)="navigateTo('logout')" class="velo-navbar-btn logout-btn">Logout</button>
+    </div>
+  </nav>
+  
+</header>
+<div class="velo-pickup-bg">
+  <div class="velo-pickup-box">
+    <h2>Parcel Pickup Scheduling</h2>
+    <form (ngSubmit)="onTrack()" #trackForm="ngForm" class="velo-pickup-form" autocomplete="off">
+      <input name="bookingId" [(ngModel)]="bookingIdInput" #bookingIdModel="ngModel" placeholder="Enter Booking ID" required pattern="^[Bb][Kk].*" class="velo-input" />
+      <div class="velo-error" *ngIf="bookingIdModel.invalid && (bookingIdModel.dirty || bookingIdModel.touched)">
+        <div *ngIf="bookingIdModel.errors?.['required']">Please enter the booking ID.</div>
+        <div *ngIf="bookingIdModel.errors?.['pattern']">Booking ID must start with 'Bk'.</div>
+      </div>
+      <button type="submit" [disabled]="!trackForm.form.valid" class="velo-btn-blue">Fetch Booking</button>
+    </form>
+
+    <div *ngIf="bookingDetails" class="velo-pickup-details">
+      <table class="velo-pickup-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Full Name</th>
+            <th>Address</th>
+            <th>Receiver Name</th>
+            <th>Receiver Address</th>
+            <th>Date of Booking</th>
+            <th>Status</th>
+            <th>Pickup Time</th>
+            <th>Dropoff Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ bookingDetails.bookingId }}</td>
+            <td>{{ bookingDetails.fullName }}</td>
+            <td>{{ bookingDetails.address }}</td>
+            <td>{{ bookingDetails.receiverName || bookingDetails.recName }}</td>
+            <td>{{ bookingDetails.receiverAddress || bookingDetails.recAddress }}</td>
+            <td>
+              <ng-container *ngIf="isValidDate(bookingDetails.bookingDate); else rawBookingDate">
+                {{ bookingDetails.bookingDate | date:'short' }}
+              </ng-container>
+              <ng-template #rawBookingDate>{{ bookingDetails.bookingDate || '—' }}</ng-template>
+            </td>
+            <td>{{ bookingDetails.parcelStatus || bookingDetails.status }}</td>
+            <td>
+              <ng-container *ngIf="isValidDate(bookingDetails.pickupTime); else rawPickup">
+                {{ bookingDetails.pickupTime | date:'short' }}
+              </ng-container>
+              <ng-template #rawPickup>{{ bookingDetails.pickupTime || '—' }}</ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="isValidDate(bookingDetails.dropoffTime); else rawDropoff">
+                {{ bookingDetails.dropoffTime | date:'short' }}
+              </ng-container>
+              <ng-template #rawDropoff>{{ bookingDetails.dropoffTime || '—' }}</ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <form (ngSubmit)="onUpdate()" #updateForm="ngForm" class="velo-pickup-update-form">
+        <label>Set Pickup</label>
+        <input name="pickupTime" type="datetime-local" [(ngModel)]="pickupInput" (ngModelChange)="updateMinDropoff()" [disabled]="true" required class="velo-input" />
+        <label>Set Drop-off</label>
+        <input name="dropoffTime" type="datetime-local" [(ngModel)]="dropoffInput" [min]="minDropoff" [disabled]="!canEditDropoff()" required class="velo-input" />
+        <button type="submit" [disabled]="!updateForm.form.valid || !canEditDropoff()" class="velo-btn-red">Update Times</button>
+        <div *ngIf="isReadOnly()" class="velo-info">This booking is Delivered or Cancelled — times cannot be changed.</div>
+        <div *ngIf="!isReadOnly() && !canEditDropoff()" class="velo-info">Only bookings with status "In Transit" can have drop-off time changed (must be at least a day after pickup).</div>
+      </form>
+      <div *ngIf="updateSuccess" class="velo-success">Pickup/Drop-off time updated successfully!</div>
+      <div *ngIf="errorMsg" class="velo-error">{{ errorMsg }}</div>
+    </div>
+    <div *ngIf="errorMsg && !bookingDetails" class="velo-error">{{ errorMsg }}</div>
+  </div>
+</div>

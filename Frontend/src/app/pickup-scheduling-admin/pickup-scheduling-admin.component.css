@@ -1,0 +1,217 @@
+.velo-pickup-bg {
+  background: linear-gradient(to right,#e9f0fb 60%,#fafdff 100%);
+  min-height: 100vh;
+  padding: 40px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+   margin-top: 60px;
+}
+
+.velo-pickup-box {
+  max-width: 1150px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 44px 44px 32px 44px;
+  border-radius: 16px;
+  box-shadow: 0 2px 24px rgba(50,90,170,0.12);
+}
+
+h2 {
+  color: #003366;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 35px;
+}
+
+.velo-pickup-form {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.velo-input {
+  background: #fafdff;
+  border: 1.7px solid #b6c8dc;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 1.08rem;
+  transition: border 0.13s;
+  outline: none;
+}
+
+.velo-input:focus { border-color: #1177ca; }
+
+.velo-btn-blue {
+  background: #1177ca;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 30px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background 0.18s;
+}
+.velo-btn-blue:hover { background: #0a4066; }
+
+.velo-btn-red {
+  background: linear-gradient(to right,#ff786d,#fc5951);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 30px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+  margin-top: 11px;
+}
+.velo-btn-red:hover { background: linear-gradient(to right,#eb4a38,#de2343); }
+
+.velo-pickup-details {
+  margin-top: 20px;
+}
+
+.velo-pickup-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fafdff;
+  border-radius: 11px;
+  box-shadow: 0 0 10px #1177ca14;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.velo-pickup-table th, .velo-pickup-table td {
+  padding: 12px 9px;
+  border-bottom: 1px solid #dbe7f7;
+  text-align: left;
+}
+
+.velo-pickup-table th {
+  background: #1177ca;
+  color: #fff;
+  font-weight: 800;
+}
+.velo-pickup-table td {
+  color: #24475b;
+}
+.velo-pickup-table tbody tr:hover { background: #e9f0fb; }
+
+.velo-pickup-update-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+
+.velo-pickup-update-form label {
+  font-weight: 600;
+  color: #1663b5;
+}
+
+.velo-success, .velo-error {
+  margin-top: 15px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 1.03rem;
+}
+.velo-success { background: #e9fbe9; color: #29983d; }
+.velo-error { background: #fff5e5; color: #d95c00; }
+
+@media (max-width: 768px) {
+  .velo-pickup-box { padding: 18px 5vw; }
+  .velo-pickup-table th, .velo-pickup-table td { font-size: .93rem; }
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+.velo-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(50,90,170,0.06);
+  padding: 24px 5vw 14px 5vw;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.velo-navbar-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1177ca;
+  letter-spacing: 2px;
+}
+
+.velo-navbar-center {
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+
+.velo-navbar-btn {
+  background: none;
+  border: none;
+  font-size: 1.11rem;
+  font-weight: 600;
+  color: #365678;
+  cursor: pointer;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.velo-navbar-btn:hover {
+  background: #e9f0fb;
+  color: #1177ca;
+}
+
+.logout-btn {
+  background: #e95244;
+  color: #fff;
+  font-weight: bold;
+  padding: 9px 18px;
+}
+
+.logout-btn:hover {
+  background: #db3523;
+}

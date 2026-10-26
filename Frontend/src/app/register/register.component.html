@@ -1,0 +1,295 @@
+<header class="main-header">
+  <div class="velo-logo">Velo</div>
+  <button (click)="goToLogin()" class="login-btn">Login</button>
+</header>
+
+<div class="velo-disclaimer lime-box">
+  <div class="scrolling-text">
+    Dear customer, there will be a customer ID generated. Please remember your customer ID and password for proceeding with the login.
+  </div>
+</div>
+
+<div class="velo-reg-bg">
+  <div class="velo-reg-grid">
+    <div class="velo-reg-form-section">
+      <h2>Register for Velo Parcel Services</h2>
+      <p class="velo-intro">Sign up for an effortless delivery experience!</p>
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm" autocomplete="off" novalidate>
+        <!-- Full Name -->
+        <div class="velo-field">
+          <label for="customerName">Full Name<span class = "required" >*</span></label>
+          <input
+            id="customerName"
+            name="customerName"
+            [(ngModel)]="user.customerName"
+            placeholder="Enter your full name"
+            required
+            minlength="3"
+            pattern="^[A-Za-z]+(?:[ -'][A-Za-z]+)*$"
+            #customerName="ngModel"
+            class="velo-input"
+          />
+          <div *ngIf="customerName.invalid && (customerName.dirty || customerName.touched)" class="error-msg">
+            <div *ngIf="customerName.errors?.['required']">Full name is required.</div>
+            <div *ngIf="customerName.errors?.['minlength']">At least 3 characters required.</div>
+            <div *ngIf="customerName.errors?.['pattern']">Name cannot contain numbers or special characters.</div>
+          </div>
+        </div>
+<!-- Email Address -->
+<div class="velo-field">
+  <label for="email">Email Address<span class = "required" >*</span></label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    [(ngModel)]="user.email"
+    placeholder="Enter your email address"
+    required
+    email
+    #email="ngModel"
+    class="velo-input"
+  />
+  <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-msg">
+    <div *ngIf="email.errors?.['required']">Email address is required.</div>
+    <div *ngIf="email.errors?.['email']">Please enter a valid email address.</div>
+    <!-- <div *ngIf="email.errors?.['pattern']">Email must be a gmail.com address.</div> -->
+  </div>
+</div>
+        <!-- Mobile Number -->
+        <div class="velo-field input-group">
+          <label for="mobileNumber">Mobile Number<span class = "required" >*</span></label>
+          <div class="velo-mobile-row">
+            <select
+              id="countryCode"
+              [(ngModel)]="user.countryCode"
+              name="countryCode"
+              required
+              class="velo-select"
+              (change)="onCountryChange()"
+            >
+              <option value="" disabled>Select code</option>
+              <option *ngFor="let c of countries" [value]="c.dialCode">{{ c.flag }} {{ c.dialCode }}</option>
+            </select>
+            <input
+              type="text"
+              id="mobileNumber"
+              name="mobileNumber"
+              [(ngModel)]="user.mobileNumber"
+              placeholder="Enter mobile number"
+              required
+              class="velo-input"
+              maxlength="10"
+              pattern="^[6-9][0-9]{9}$"
+              #mobileNumber="ngModel"
+            />
+          </div>
+          <div *ngIf="mobileNumber.invalid && (mobileNumber.dirty || mobileNumber.touched)" class="error-msg">
+            <div *ngIf="mobileNumber.errors?.['required']">Mobile number is required.</div>
+            <div *ngIf="mobileNumber.errors?.['pattern']">Not a valid number.</div>
+             <div *ngIf="mobileNumber.errors?.['pattern']">Enter 10 digits starting with 6-9 only.</div>
+            <div *ngIf="phoneLengthError">Invalid phone number length for selected country.</div>
+          </div>
+        </div>
+
+        <!-- Country & State Row -->
+        <div class="address-row">
+          <div class="velo-field address-field">
+            <label for="country">Country<span class = "required" >*</span></label>
+            <select id="country" name="country" #country="ngModel" [(ngModel)]="user.country" (change)="onCountryChange()" required class="velo-select">
+              <option value="" disabled>Select country</option>
+              <option *ngFor="let c of countries" [value]="c.name">{{ c.name }}</option>
+            </select>
+            <div *ngIf="country.invalid && (country.dirty || country.touched || formSubmitted)" class="error-msg">
+              <div *ngIf="country.errors?.['required']">This field is required.</div>
+            </div>
+          </div>
+          <div class="velo-field address-field">
+            <label for="state">State<span class = "required" >*</span></label>
+            <select id="state" required name="state" #state="ngModel" [(ngModel)]="user.state" (change)="onStateChange()" required class="velo-select" [disabled]="!states.length">
+              <option value="" disabled>Select state</option>
+              <option *ngFor="let s of states" [value]="s.name">{{ s.name }}</option>
+            </select>
+            <div *ngIf="state.invalid && (state.dirty || state.touched || formSubmitted)" class="error-msg">
+              <div *ngIf="state.errors?.['required']">This field is required.</div>
+            </div>
+          </div>
+        
+          <div class="velo-field address-field">
+            <label for="city">City<span class = "required" >*</span></label>
+            <select id="city" required name="city" #city="ngModel" [(ngModel)]="user.city" (change)="onCityChange()" required class="velo-select" [disabled]="!cities.length">
+              <option value="" disabled>Select city</option>
+              <option *ngFor="let city of cities" [value]="city.name">{{ city.name }}</option>
+            </select>
+            <div *ngIf="city.invalid && (city.dirty || city.touched || formSubmitted)" class="error-msg">
+              <div *ngIf="city.errors?.['required']">This field is required.</div>
+            </div>
+          </div>
+          <div class="velo-field address-field">
+            <label for="pincode">Pincode<span class = "required" >*</span></label>
+            <select id="pincode" name="pincode" #pincode="ngModel" [(ngModel)]="user.pincode" required class="velo-select" [disabled]="!pincodes.length">
+              <option value="" disabled>Select pincode</option>
+              <option *ngFor="let p of pincodes" [value]="p">{{ p }}</option>
+            </select>
+            <div *ngIf="pincode.invalid && (pincode.dirty || pincode.touched || formSubmitted)" class="error-msg">
+              <div *ngIf="pincode.errors?.['required']">This field is required.</div>
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- Address Line -->
+         <!-- Address Line -->
+<div class="address-row2">
+  <!-- House Number: only numbers 1-10000 -->
+  <div class="velo-field">
+    <label for="houseNumber">House Number<span class="required">*</span></label>
+    <input
+      id="houseNumber"
+      name="houseNumber"
+      type="number"
+      [(ngModel)]="user.houseNumber"
+      placeholder="##"
+      required
+      min="1"
+      max="10000"
+      maxlength="5"
+      class="velo-input"
+      #houseNumber="ngModel"
+    />
+    <div *ngIf="houseNumber.invalid && (houseNumber.dirty || houseNumber.touched)" class="error-msg">
+      <div *ngIf="houseNumber.errors?.['required']">House number is required.</div>
+      <div *ngIf="houseNumber.errors?.['min'] || houseNumber.errors?.['max']">Between 1 and 10000 only.</div>
+    </div>
+  </div>
+
+  <!-- Street: only string, space, commas, 40 chars -->
+  <div class="velo-field">
+    <label for="street">Street<span class="required">*</span></label>
+    <input
+      id="street"
+      name="street"
+      type="text"
+      [(ngModel)]="user.street"
+      placeholder="Enter street name"
+      required
+      class="velo-input"
+      maxlength="40"
+      pattern="^[A-Za-z ,]+$"
+      #street="ngModel"
+    />
+    <div *ngIf="street.invalid && (street.dirty || street.touched)" class="error-msg">
+      <div *ngIf="street.errors?.['required']">Street is required.</div>
+      <div *ngIf="street.errors?.['pattern']">Only letters, spaces, and commas allowed.</div>
+    </div>
+  </div>
+
+  <!-- Landmark: only string, space, commas, 40 chars -->
+  <div class="velo-field">
+    <label for="landmark">Landmark</label>
+    <input
+      id="landmark"
+      name="landmark"
+      type="text"
+      [(ngModel)]="user.landmark"
+      placeholder="Enter landmark"
+      class="velo-input"
+      maxlength="40"
+      pattern="^[A-Za-z ,]+$"
+      #landmark="ngModel"
+    />
+    <div *ngIf="landmark.invalid && (landmark.dirty || landmark.touched)" class="error-msg">
+      <div *ngIf="landmark.errors?.['pattern']">Only letters, spaces, and commas allowed.</div>
+    </div>
+  </div>
+</div>
+<!-- Password -->
+ <div class="velo-field">
+<label for="password">Password<span class = "required" >*</span></label>
+ <input
+id="password"
+ type="password"
+name="password"
+[(ngModel)]="user.password"
+placeholder="Create a strong password"
+ required
+(input)="onPasswordInput()"
+ class="velo-input"
+#passwordField="ngModel"
+/>
+<div *ngIf="user.password && 
+(passwordErrors.uppercase || passwordErrors.lowercase || passwordErrors.digit || passwordErrors.specialChar || passwordErrors.length)" 
+class="error-msg">
+
+
+ <div *ngIf="passwordErrors.uppercase">Must contain at least one uppercase letter.</div>
+ <div *ngIf="passwordErrors.lowercase">Must contain at least one lowercase letter.</div>
+ <div *ngIf="passwordErrors.digit">Must contain at least one digit.</div>
+ <div *ngIf="passwordErrors.specialChar">Must contain at least one special character.</div>
+ <div *ngIf="passwordErrors.length">Must be at least 8 characters long.</div>
+</div>
+    <div *ngIf="passwordField.invalid && (passwordField.dirty || passwordField.touched || formSubmitted)" class="error-msg">
+      <div *ngIf="passwordField.errors?.['required']">Password is required.</div>
+    </div>
+</div>
+
+        <!-- Confirm Password -->
+<div class="velo-field">
+  <label for="confirmPassword">Confirm Password<span class = "required" >*</span></label>
+  <input
+    id="confirmPassword"
+    type="password"
+    name="confirmPassword"
+    [(ngModel)]="user.confirmPassword"
+    placeholder="Re-enter your password"
+    required
+    class="velo-input"
+    #confirmPassword="ngModel"
+  />
+  <div *ngIf="confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)" class="error-msg">
+    <div *ngIf="confirmPassword.errors?.['required']">Confirm password is required.</div>
+  </div>
+  <div *ngIf="!passwordsMatch && (confirmPassword.dirty || confirmPassword.touched || formSubmitted)" class="error-msg">
+    Password does not match.
+  </div>
+</div>
+
+        <!-- Receive Updates -->
+        <div class="velo-field velo-checkbox">
+          <label>
+            <input
+              type="checkbox"
+              name="receiveUpdates"
+              [(ngModel)]="user.receiveUpdates"
+            />
+            Receive updates through email
+          </label>
+        </div>
+
+        <div class="velo-buttons">
+          <button type="button" (click)="onReset()" class="velo-btn-grey">
+            Reset
+          </button>
+          <button type="submit" class="velo-btn-red" >Register</button>
+        </div>
+      </form>
+
+      <div *ngIf="error" class="velo-error">
+        <span>{{ error }}</span>
+      </div>
+    </div>
+    <!-- <div class="velo-reg-img-section">
+      <img src="assets/icons/main.jpg" alt="Fast Parcel Delivery" class="velo-img" />
+    </div> -->
+  </div>
+</div>
+
+<!-- Fullscreen success modal -->
+<div *ngIf="showSuccessModal" class="success-modal">
+  <div class="modal-content">
+    <div class="checkmark">✔️</div>
+    <h2>Registration Successful!</h2>
+    <p>Your Velo Customer ID is: <b>{{ registeredId }}</b></p>
+    <button (click)="goToLogin()" class="login-btn">Login</button>
+  </div>
+</div>

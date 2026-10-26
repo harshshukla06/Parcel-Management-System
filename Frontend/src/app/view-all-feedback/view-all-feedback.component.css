@@ -1,0 +1,162 @@
+.admin-feedbacks-container {
+  max-width: 900px;
+  margin: 95px auto;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #166bee;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.loading-msg, .error-msg, .no-feedback-msg {
+  font-size: 1.1rem;
+  margin: 12px 0;
+}
+
+.error-msg {
+  color: red;
+}
+
+.admin-feedbacks-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.admin-feedbacks-table th, 
+.admin-feedbacks-table td {
+  padding: 14px 15px;
+  border: 1px solid #e0e6f2;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.admin-feedbacks-table th {
+  background-color: #f0f4ff;
+  color: #1177ca;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.admin-feedbacks-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.admin-feedbacks-table tbody tr:hover {
+  background-color: #f9fbff;
+}
+
+.admin-feedbacks-table tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.admin-feedbacks-table td {
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .admin-feedbacks-table {
+    font-size: 0.9rem;
+  }
+  
+  .admin-feedbacks-table th,
+  .admin-feedbacks-table td {
+    padding: 10px 8px;
+  }
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+.velo-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(50,90,170,0.06);
+  padding: 24px 5vw 14px 5vw;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.velo-navbar-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1177ca;
+  letter-spacing: 2px;
+}
+
+.velo-navbar-center {
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+
+.velo-navbar-btn {
+  background: none;
+  border: none;
+  font-size: 1.11rem;
+  font-weight: 600;
+  color: #365678;
+  cursor: pointer;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.velo-navbar-btn:hover {
+  background: #e9f0fb;
+  color: #1177ca;
+}
+
+.logout-btn {
+  background: #e95244;
+  color: #fff;
+  font-weight: bold;
+  padding: 9px 18px;
+}
+
+.logout-btn:hover {
+  background: #db3523;
+}

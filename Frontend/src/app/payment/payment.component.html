@@ -1,0 +1,120 @@
+<app-navbar [mode]="isAdmin ? 'admin' : 'customer'" (onNavigate)="navigateTo($event)"></app-navbar>
+<div id = "receipt-section">
+<div class="velo-payment-bg">
+  <div class="velo-payment-box">
+    <h2>VELO Payment</h2>
+    <p class="velo-payment-due">
+      Total Amount Due: <span class="velo-amount">₹{{amount}}</span>
+    </p>
+
+    <div class="velo-payment-flex">
+      <!-- Left Block: Payment Method Options -->
+      <!-- Only show payment method selection if not in confirmation or result -->
+<div class="velo-payment-methods" *ngIf="!showConfirm && !showResult">
+  <button
+    *ngFor="let option of paymentOptions"
+    [class.selected]="selectedMethod === option.value"
+    (click)="selectMethod(option.value)">
+    <img [src]="option.icon" [alt]="option.label" class="velo-option-icon" />
+    <span>{{ option.label }}</span>
+  </button>
+</div>
+
+
+      <!-- Right Block: Dynamic Payment Form -->
+      <div class="velo-payment-form">
+
+        <div *ngIf="errors.global" class="velo-error global-error">{{ errors.global }}</div>
+
+        <!-- Card Payment Form -->
+        <form
+          *ngIf="selectedMethod === 'card' && !showConfirm && !showResult"
+          (ngSubmit)="submit()"
+          autocomplete="off">
+          <div class="velo-field">
+            <label>Card Number</label>
+            <input
+              type="text"
+              maxlength="16"
+              [(ngModel)]="paymentData.cardNumber"
+              name="cardNumber"
+              class="velo-input"
+              required
+              pattern="\d{16}" />
+            <span *ngIf="errors.cardNumber" class="velo-error">{{errors.cardNumber}}</span>
+          </div>
+          <div class="velo-row">
+            <div class="velo-field">
+              <label>Expiry (MM/YY or MM/YYYY)</label>
+              <input
+                type="text"
+                maxlength="7"
+                [(ngModel)]="paymentData.expiry"
+                name="expiry"
+                class="velo-input"
+                required
+                placeholder="MM/YY" />
+              <span *ngIf="errors.expiry" class="velo-error">{{errors.expiry}}</span>
+            </div>
+            <div class="velo-field">
+              <label>CVV</label>
+              <input
+                type="password"
+                maxlength="4"
+                [(ngModel)]="paymentData.cvv"
+                name="cvv"
+                class="velo-input"
+                required
+                pattern="\d{3,4}" />
+              <span *ngIf="errors.cvv" class="velo-error">{{errors.cvv}}</span>
+            </div>
+          </div>
+          <div class="velo-field">
+            <label>Cardholder Name</label>
+            <input
+              type="text"
+              [(ngModel)]="paymentData.cardholder"
+              name="cardholder"
+              class="velo-input"
+              required />
+            <span *ngIf="errors.cardholder" class="velo-error">{{errors.cardholder}}</span>
+          </div>
+          <button type="submit" class="velo-btn-blue">
+            Pay ₹{{amount}}
+          </button>
+        </form>
+
+      </div>
+
+        <!-- Confirmation Prompt -->
+        <div *ngIf="showConfirm" class="velo-confirm-overlay">
+          <div class="velo-confirm-box">
+            <h3>Confirm Your Payment</h3>
+            <p>Amount: ₹{{amount}}</p>
+            <p>Method: {{selectedMethod | titlecase}}</p>
+            <p *ngIf="selectedMethod === 'card'">Cardholder: {{paymentData.cardholder}}</p>
+            <button (click)="confirmPayment()" [disabled]="submitting" class="velo-btn-red">Confirm & Pay</button>
+            <button (click)="cancelConfirm()" [disabled]="submitting" class="velo-btn-grey">Cancel</button>
+          </div>
+        </div>
+
+        <div *ngIf="showResult" class="velo-payment-result">
+          <h3>Payment Successful!</h3>
+          <table>
+            <tr><td>Payment ID:</td><td>{{paymentResult.paymentId}}</td></tr>
+            <tr><td>Transaction ID:</td><td>{{paymentResult.transactionId}}</td></tr>
+            <tr><td>Date:</td><td>{{paymentResult.transactionDate | date:'medium'}}</td></tr>
+            <tr><td>Transaction Type:</td><td>{{paymentResult.transactionType}}</td></tr>
+            <tr><td>Booking ID:</td><td>{{paymentResult.bookingId}}</td></tr>
+            <tr><td>Amount:</td><td>₹{{paymentResult.amount}}</td></tr>
+            <tr><td>Status:</td><td>{{paymentResult.status}}</td></tr>
+            <tr *ngIf="paymentResult.message"><td>Message:</td><td>{{paymentResult.message}}</td></tr>
+          </table>
+          <button class="velo-btn-blue" (click)="downloadReceipt()">Download Receipt</button>
+          <button class="velo-btn-grey" (click)="goToDashboard()">Return to Home</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

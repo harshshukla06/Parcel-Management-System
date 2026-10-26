@@ -1,0 +1,508 @@
+.velo-main-bg {
+  background: #fafcff;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.velo-header.light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9vw 0 9vw;
+  background: transparent;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}
+
+.logout-btn {
+  margin-left: 20px;
+  background: #f26846;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #d34d23;
+}
+
+.velo-land-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 42px;
+}
+
+.velo-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1050px;
+  width: 100%;
+  background: white;
+  box-shadow: 0 2px 32px rgba(50,90,200,0.06), 0 1.5px 7px rgba(50,50,80,0.05);
+  border-radius: 18px;
+  padding: 38px 48px;
+  margin-bottom: 48px;
+}
+
+.hero-text {
+  max-width: 495px;
+}
+
+.hero-text h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #003366;
+  margin-bottom: 0.7rem;
+}
+
+.tag {
+  color: #e95a44;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.desc {
+  color: #415060;
+  font-size: 1.19rem;
+  margin-bottom: 2.4rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.velo-action-main {
+  background: #1177ca;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  margin-top: 15%;
+  border-radius: 6px;
+  font-size: 1.08rem;
+  padding: 11px 28px;
+  box-shadow: 0 2px 8px rgba(70,140,230,0.09);
+  cursor: pointer;
+}
+
+.velo-action-main:hover {
+  background: #033b66;
+}
+
+.velo-action-alt {
+  background: #f5f8fa;
+  color: #1177ca;
+  font-weight: 600;
+  border: 1.2px solid #1177ca;
+  border-radius: 6px;
+  font-size: 1.08rem;
+  padding: 11px 24px;
+  box-shadow: 0 2px 8px rgba(70,140,230,0.07);
+  cursor: pointer;
+}
+
+.velo-action-alt:hover {
+  background: #deebf7;
+}
+
+.hero-artwork {
+  width: 310px;
+  max-width: 40vw;
+  margin-left: 30px;
+}
+
+.about-faq-section {
+  display: flex;
+  gap: 2.2rem;
+  max-width: 1050px;
+  width: 100%;
+}
+
+.about-section, .faq-section {
+  flex: 1;
+  padding: 28px 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 2px 18px rgba(0, 60, 130, 0.07);
+  margin-bottom: 18px;
+}
+
+.about-section h3, .faq-section h3 {
+  color: #1177ca;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.4rem;
+  /* margin-left: 20%; */
+  margin-bottom: 0.6rem;
+}
+
+.faq-section ul {
+  padding-left: 20px;
+  margin: 0;
+  color: #333d45;
+  font-size: 1.05rem;
+}
+
+.faq-section li {
+  margin-bottom: 14px;
+}
+.velo-footer {
+  background: #052733;
+  color: #ffffffde;
+  padding: 44px 0 16px 0;
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  max-width: 1100px;
+  margin: auto;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.footer-logo-col {
+  flex: 1 1 120px;
+  margin-right: 28px;
+}
+
+.velo-footer-logo {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.footer-links {
+  display: flex;
+  flex: 4 1 680px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-links > div {
+  min-width: 140px;
+  margin-bottom: 16px;
+}
+
+.footer-section-title {
+  color: #ff786d;
+  font-weight: 700;
+  margin-bottom: 7px;
+  font-size: 1.07rem;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  line-height: 1.85;
+}
+
+.footer-links li {
+  font-size: 1rem;
+  color: #cfdfea;
+}
+
+.footer-input {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 24px;
+  border: none;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.footer-sub-btn {
+  background: #ff786d;
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  padding: 7px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 2px;
+  transition: background 0.2s;
+}
+
+.footer-sub-btn:hover {
+  background: #fd5951;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 30px auto 0 auto;
+  border-top: 1px solid #0c2f40;
+  padding-top: 16px;
+  font-size: 0.98rem;
+}
+
+.fa {
+  font-size: 30px;
+  width: 50px;
+  text-align: center;
+  text-decoration: none;
+  margin: 5px 2px;
+}
+.fa-linkedin {
+  background: #007bb5;
+  color: white;
+}
+.fa-instagram {
+  background: #E1306C;
+  color: white;
+}
+/* NAV BAR: solid background */
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+
+/* HERO FLEX LAYOUT */
+.velo-hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto 36px auto;
+  min-height: 315px;
+}
+.welcome-section {
+  margin-top: 40px;
+  background: #e6f2fb;
+  border-radius: 18px;
+  padding: 38px 40px 38px 42px;
+  box-shadow: 0 2px 16px #0455cb12;
+  text-align: left;
+  margin-right: 40px;
+  width: 54%;
+  max-width: 410px;
+}
+.hero-art-block {
+  width: 46%;
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.hero-artwork {
+  width: 400px; height:280px;padding-top: 30px; max-width:100%; border-radius: 12px; box-shadow: 0 2px 20px #4587da13;
+}
+
+/* Footer contact (restore your classic footer CSS if needed) */
+.footer-contact-details {
+  margin-bottom: 16px;
+}
+.footer-contact-details a {
+  color: #1177ca;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .velo-hero-flex { flex-direction: column; }
+  .welcome-section { width: 99%; max-width: 99%; margin-right: 0; margin-bottom: 24px; }
+  .hero-art-block { width: 99%; justify-content: center;}
+}
+
+@media (max-width: 600px) {
+  .hero-artwork { width: 98vw; }
+  .welcome-section { padding: 16px 10vw; }
+}
+/* --- WHY CHOOSE US --- */
+.why-section {
+  width: 84vw;
+  max-width: 1040px;
+  margin: 0 auto 54px auto;
+}
+.why-section h3 {
+  color: #1177ca;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.why-grid {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.why-block {
+  background: linear-gradient(110deg, #e6f2fb 70%, #daecf1 100%);
+  transition: transform 0.18s, box-shadow 0.17s, background 0.17s;
+  cursor: pointer;
+  flex: 1 1 190px;
+  /* background: #fff; */
+  border-radius: 14px;
+  padding: 24px 18px;
+  box-shadow: 0 3px 14px #ebecee2b;
+  text-align: center;
+  margin-bottom: 20px;
+  min-width: 190px;
+  max-width: 230px;
+}
+.why-block:hover {
+  transform: translateY(-8px) scale(1.035);
+  box-shadow: 0 12px 32px #e95a4436, 0 2px 24px #ebff8a19;
+  background: linear-gradient(110deg, #fffbeb 60%, #e3e6fa 100%);
+}
+.why-icon {
+  font-size: 2.0rem;
+  color: #1177ca;
+  margin-bottom: 9px;
+  display: block;
+}
+.why-block h4 {
+  color: #e95a44;
+  font-weight: 650;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+.why-block p {
+  color: #385c70;
+  font-size: 1.01rem;
+}
+
+/* --- OUR SERVICES --- */
+.services-section {
+  width: 84vw; max-width: 1040px; margin: 18px auto 52px auto;
+}
+.services-section h3 {
+  text-align: center;
+  color: #1077ca;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+}
+.service-card {
+  background: linear-gradient(110deg, #f3f7fa 60%, #f9ffd0 100%);
+  transition: transform 0.17s, box-shadow 0.13s, background 0.15s;
+  cursor: pointer;
+  flex: 1 1 200px;
+  background: white;
+  border-radius: 16px;
+  padding: 30px 22px;
+  min-width: 180px;
+  max-width: 240px;
+  text-align: center;
+  box-shadow: 0 2px 14px #1767c419;
+}
+.service-card:hover {
+  transform: translateY(-8px) scale(1.035);
+  box-shadow: 0 12px 32px #e95a4436, 0 2px 24px #ebff8a19;
+  background: linear-gradient(110deg, #fffbeb 60%, #e3e6fa 100%);
+}
+.service-icon {
+  font-size: 2.15rem;
+  color: #e95a44;
+  margin-bottom: 7px;
+  display: block;
+}
+.service-card h4 {
+  font-size: 1.13rem;
+  font-weight: 700;
+  color: #164665;
+  margin-bottom: 5px;
+}
+.service-card p { font-size: 1.04rem; color: #4f6b89; }
+
+.download-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px 0 5px 0;
+}
+/* Profile Circle and Dropdown */
+.profile-wrapper {
+  position: relative;
+  margin-left: 16px;
+}
+.profile-circle {
+  width: 44px; height: 44px;
+  background: #1177ca;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 2px 13px #1767c41a;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-circle:hover { background: #033b66; }
+.profile-dropdown {
+  position: absolute;
+  right: 0; top: 54px;
+  background: white;
+  box-shadow: 0 4px 22px #00336630;
+  border-radius: 11px;
+  min-width: 155px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.profile-dropdown button {
+  background: none;
+  border: none;
+  color: #1177ca;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s, color .13s;
+}
+.profile-dropdown button:hover {
+  background: #e5f0fd;
+  color: #022b56;
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}

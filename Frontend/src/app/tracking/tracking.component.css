@@ -1,0 +1,203 @@
+.velo-track-bg {
+  background: #f7faff;
+  min-height: 85vh;
+  padding: 40px 10vw;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top:60px;
+}
+
+.velo-track-container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 21px rgb(60 70 110 / 9%);
+  padding: 30px 38px 48px 38px;
+  text-align: center;
+}
+
+.velo-track-container h2 {
+  color: #003366;
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.velo-track-container p {
+  font-size: 1.17rem;
+  color: #566675;
+  margin-bottom: 30px;
+}
+
+.velo-input {
+  width: 60%;
+  padding: 14px 18px;
+  font-size: 1.12rem;
+  border-radius: 10px;
+  border: 1.7px solid #a9b9d7;
+  transition: border-color 0.3s;
+  outline: none;
+  margin-right: 16px;
+}
+
+.velo-input:focus {
+  border-color: #1177ca;
+  box-shadow: 0 0 5px 2px #1177ca40;
+}
+
+.velo-btn {
+  background: #1177ca;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 1.12rem;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.velo-btn:disabled {
+  background: #a0bbdf;
+  cursor: not-allowed;
+}
+
+.velo-btn:hover:not(:disabled) {
+  background: #004d91;
+}
+
+.velo-track-table {
+  margin: 30px auto 0 auto;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.12rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 18px #1177ca1a;
+}
+
+.velo-track-table thead {
+  background: #1177ca;
+  color: white;
+}
+
+.velo-track-table th,
+.velo-track-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e0e8f2;
+  text-align: left;
+}
+
+.velo-track-table tbody tr:hover {
+  background: #e2f0fa;
+}
+
+.velo-error {
+  margin-top: 25px;
+  color: #be2813;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.velo-loading {
+  margin-top: 25px;
+  font-weight: 600;
+  color: #264d79;
+}
+.velo-header.light, .fixed-header {
+  background: #fff !important; /* remove transparent or set to solid */
+}
+.fixed-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  z-index: 40;
+  box-shadow: 0 2px 14px #00406608;
+}
+.velo-fieldfull {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1 1 47%;
+}
+.profile-wrapper {
+  position: relative;
+  margin-left: 16px;
+}
+.profile-circle {
+  width: 44px; height: 44px;
+  background: #1177ca;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 2px 13px #1767c41a;
+  cursor: pointer;
+  transition: background .15s;
+}
+.profile-circle:hover { background: #033b66; }
+.profile-dropdown {
+  position: absolute;
+  right: 0; top: 54px;
+  background: white;
+  box-shadow: 0 4px 22px #00336630;
+  border-radius: 11px;
+  min-width: 155px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.profile-dropdown button {
+  background: none;
+  border: none;
+  color: #1177ca;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s, color .13s;
+}
+.profile-dropdown button:hover {
+  background: #e5f0fd;
+  color: #022b56;
+}
+.velo-header.light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9vw 0 9vw;
+  background: transparent;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #003366;
+  letter-spacing: 2px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: #34495e;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: background .15s;
+}
+
+.header-nav-btn:hover {
+  background: #e7f0ff;
+  color: #1177ca;
+}

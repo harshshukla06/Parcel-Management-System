@@ -1,0 +1,69 @@
+<header class="velo-header light fixed-header">
+  <span class="logo">VELO</span>
+  <nav class="header-nav">
+    <button (click)="navigateTo('home')" class="header-nav-btn">Home</button>
+    <button (click)="navigateTo('booking-service')" class="header-nav-btn">Booking Service</button>
+    <button (click)="navigateTo('tracking')" class="header-nav-btn">Tracking</button>
+    <button (click)="navigateTo('previous-bookings')" class="header-nav-btn">Previous Bookings</button>
+  </nav>
+  <!-- Profile Circle with Dropdown -->
+  <div class="profile-wrapper">
+    <div class="profile-circle" (click)="toggleProfileMenu()">
+      <span>{{ customerInitial || 'A' }}</span>
+    </div>
+    <div *ngIf="showProfileMenu" class="profile-dropdown">
+      <button (click)="navigateTo('my-profile')">My Profile</button>
+      <button (click)="navigateTo('home')">Home</button>
+      <!-- <button (click)="navigateTo('account-details')">Account Details</button> -->
+      <button (click)="navigateTo('logout')">Logout</button>
+    </div>
+  </div>
+</header>
+<div class="velo-dash-bg">
+  <div class="velo-dash-center-card">
+    <div class="dashboard-header">
+      <div class="dashboard-title">Hey {{ customerName ? ', ' + customerName : '' }}</div>
+      <div class="dashboard-subtitle">See your dashboard</div>
+    </div>
+    <div class="dashboard-content">
+      <div class="dashboard-section left">
+        <div class="flip-cards-row">
+          <div class="flip-card bold">
+            <div class="flip-front">
+              <span>Total Parcels</span>
+              <div class="flip-count">{{ totalParcels }}</div>
+            </div>
+          </div>
+          <div class="flip-card bold">
+            <div class="flip-front">
+              <span>This Month</span>
+              <div class="flip-count">{{ thisMonthParcels }}</div>
+            </div>
+          </div>
+        </div>
+        <!-- Pie Chart placeholder -->
+        <div class="pie-chart-box">
+          <h4>Parcel Status</h4>
+          <div class="pie-placeholder"></div>
+        </div>
+      </div>
+      <div class="dashboard-section right">
+        <div class="recent-activity-block">
+          <h4>Recent Activity</h4>
+          <ul>
+            <li *ngFor="let act of recentActivity">
+              <span class="activity-parcel">{{ act.parcelId }}</span> - <span class="activity-status">{{ act.status }}</span>
+              <span class="activity-time">{{ act.timeAgo }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-actions-row"> <button class="home-btn" (click)="navigateToHome()">Back to Homepage</button>
+<button class="feedback-btn" (click)="navigateTo('feedback')">Give Feedback</button>
+</div>
+
+    
+  </div>
+
+</div>

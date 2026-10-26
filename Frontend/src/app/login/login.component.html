@@ -1,0 +1,54 @@
+<header class="main-header">
+  <div class="velo-logo">Velo</div>
+    <button (click)="goToRegister()" class="register-btn">Register</button>
+
+</header>
+<div class="velo-login-bg">
+  <div class="velo-login-grid">
+    <div class="velo-login-form-section">
+      <!-- <div class="velo-logo">VELO</div> -->
+      <h2>Customer Login</h2>
+      <!-- <p class="velo-intro">
+        Log in with your unique Velo Customer ID to track and manage your parcels.
+      </p> -->
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm" autocomplete="off">
+        <div class="velo-field">
+          <label for="customerId">Customer ID</label>
+          <input id="customerId" name="customerId" [(ngModel)]="loginData.customerId" placeholder="Enter Customer ID" required class="velo-input" />
+        </div>
+        <div class="velo-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" [(ngModel)]="loginData.password" placeholder="Enter your password" required class="velo-input" />
+        </div>
+        <div class="velo-buttons">
+          <button type="submit" class="velo-btn-red">Login</button>
+          <button type="button" class="velo-btn-grey" (click)="onReset()">Reset</button>
+        </div>
+        <div *ngIf="error" class="velo-error">
+          <span>{{ error }}</span>
+        </div>
+        
+        
+      </form>
+      <div *ngIf="success || redirectMessage" class="velo-message-overlay">
+  <div class="velo-message-box">
+    <!-- <div *ngIf="error" class="velo-error">
+      <span>{{ error }}</span>
+    </div> -->
+    <div *ngIf="success" class="velo-success">
+      <span>{{ success }}</span>
+    </div>
+    <div *ngIf="redirectMessage" class="velo-success">
+      {{ redirectMessage }}
+    <!-- </div>
+    <button class="velo-btn-blue" (click)="closeMessage()">Close</button>
+  </div> -->
+</div>
+
+    </div>
+    <!-- <div class="velo-login-img-section">
+      <img src="assets/icons/main.jpg"
+      alt="Login Courier Delivery" class="velo-img" />
+    </div> -->
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<app-navbar mode="customer" (onNavigate)="navigateTo($event)"></app-navbar>
+
+<div class="profile-container">
+  <!-- Left White Part with User Information -->
+  <div class="profile-left">
+    <div class="velo-profile-avatar">
+      <span>{{ customerInitial }}</span>
+    </div>
+    <div class="velo-profile-details">
+      <h2>{{ currentUser.name }}</h2>
+      <div>ID: <span>{{ currentUser.id }}</span></div>
+      <div>Email: <span>{{ currentUser.email }}</span></div>
+      <div>Contact: <span>{{ currentUser.contact }}</span></div>
+      <div>Address: <span>{{ currentUser.address }}</span></div>
+      <div class="account-row">
+        <span class="account-status active">Status: Active</span>
+      </div>
+      <button class="profile-btn logout" (click)="onLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Right Blue Part with Change Password Form -->
+  <div class="profile-right">
+    <h3>Password Management</h3>
+    <form (ngSubmit)="onChangePassword()" #changePasswordForm="ngForm" autocomplete="off">
+      <input
+        type="password"
+        placeholder="Old Password"
+        name="oldPwd"
+        [(ngModel)]="oldPwd"
+        required
+      />
+      <input
+        type="password"
+        placeholder="New Password"
+        name="newPwd"
+        [(ngModel)]="newPwd"
+        required
+      />
+      <input
+        type="password"
+        placeholder="Confirm Password"
+        name="confirmPwd"
+        [(ngModel)]="confirmPwd"
+        required
+      />
+      <button type="submit" [disabled]="!changePasswordForm.form.valid">Change</button>
+    </form>
+    <span *ngIf="passwordError" class="error-msg">{{ passwordError }}</span>
+  </div>
+</div>
